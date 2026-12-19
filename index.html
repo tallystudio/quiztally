@@ -67,7 +67,8 @@ function track(event,product=id){
  if(preview||owned||!meter||location.protocol!=='https:')return
  const src=params.get('utm_content')||''
  const tag=/^QTL-(0[1-9]|1[0-9]|20)$/.test(src)?src:'direct'
- window.goatcounter?.count?.({path:event+'/'+product+'/'+tag,title:event+' '+product,event:true})
+ const send=()=>window.goatcounter?.count?.({path:event+'/'+product+'/'+tag,title:event+' '+product,event:true})
+ document.readyState==='complete'?send():addEventListener('load',send)
 }
 function policy(){
  const foot=$('footer')
