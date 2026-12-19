@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>QuizTally · Tu informe</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;background:#f6f4ef;color:#1d1b3a;display:grid;place-items:center;min-height:90vh;margin:0;padding:24px;text-align:center}a{color:#3b2bd1}</style>
+<p id="m">Abriendo tu informe…<br><small>Opening your report…</small></p>
+<script>
+(async()=>{const m=document.getElementById('m')
+try{const p=new URLSearchParams(location.hash.slice(1)),sku=p.get('i'),k=p.get('k')
+if(!/^[a-z]{3,8}$/.test(sku)||!/^[\w-]{22}$/.test(k))throw 0
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0))
+const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+const r=await fetch('r/'+sku+'.bin');if(!r.ok)throw 0
+const b=new Uint8Array(await r.arrayBuffer())
+const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))
+document.open();document.write(html);document.close()
+}catch(e){m.innerHTML='No se pudo abrir el informe. Usa el enlace exacto de tu compra o escribe a <a href="https://payhip.com/PanelTally/contact">soporte</a>.<br><small>Could not open the report. Use the exact link from your purchase or contact support.</small>'}})()
+</script>
