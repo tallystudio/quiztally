@@ -464,7 +464,7 @@ const hr=document.getElementById('r'),nn=document.getElementById('n')
 const sync=()=>{if(hr.style.display!=='block')return;const name=nn.textContent.replace(/^\S+\s+/,'').trim()
  const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  put(hr,'📲 Envíaselo a alguien de '+name,()=>share('h27','Mira el horóscopo de enero para '+name+' 👀','?signo='+slug))}
-hr&&nn&&!st&&new MutationObserver(sync).observe(hr,{attributes:true,childList:true,subtree:true})
+if(hr&&nn&&!st){new MutationObserver(sync).observe(hr,{attributes:true,childList:true,subtree:true});sync()}  // sync(): signo ya elegido por ?signo=
 })()</script>
 </body> si TESTS2=True. Solo añade clases y estilos: no toca la lógica de los tests. -->
 <style>

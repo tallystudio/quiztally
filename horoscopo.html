@@ -14,12 +14,14 @@ button.on{border-color:#deff59;background:#2a2350}
 .mes{font-size:21px;margin:14px 0}.frase{font-style:italic;border-left:4px solid #ff7eb0;padding-left:12px;color:#3b3760}
 .cta{display:block;text-align:center;background:#673df6;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px;border-radius:14px;margin-top:18px}
 #r .cta small{display:block;font-weight:400;font-size:15px;color:#e6defc}
+.lock{display:block;margin:16px 0 0;padding:14px 16px;border:2px dashed #c9bff0;border-radius:14px;color:#1d1b3a;text-decoration:none;background:#f6f3ff}.lock b{display:block;font-size:15px;color:#673df6}.lock span{display:block;filter:blur(5px);user-select:none;margin:6px 0}.lock i{font-style:normal;font-weight:700;font-size:15px}
 footer{font-size:13px;color:#8a86a8;margin-top:30px}a{color:#deff59}
 </style><main>
 <div class="k">QUIZTALLY · HORÓSCOPO</div><h1>Tu horóscopo de <span id="mm"></span>, gratis</h1>
 <p>Elige tu signo.</p><div class="grid" id="g"></div>
 <section id="r"><h2 id="n"></h2><small id="f"></small><p class="mes" id="t"></p>
 <p><b>Tu 2027 en una frase:</b></p><p class="frase" id="fr"></p>
+<a class="lock" id="lk" href="https://payhip.com/b/s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27lock/'+qtSource(),event:true})"></a>
 <details id="sample" style="margin:22px 0;text-align:left;background:#fff;color:#201938;padding:18px;border-radius:16px">
 <summary style="cursor:pointer;font-weight:bold">Ver una página del PDF · Aries</summary>
 <p>Una de las 26 páginas. El mismo libro incluye los doce signos, para ti y para compartir la lectura en casa.</p>
@@ -78,6 +80,7 @@ const g=document.getElementById('g')
 D.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+s.glifo+'</span>'+s.nombre;b.onclick=()=>show(i,b);g.append(b)})
 function show(i,b){const s=D[i];document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')
 n.textContent=s.glifo+' '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase
+if(m<11){lk.innerHTML='<b>🔒 '+s.nombre+' en '+M[m+1]+'</b><span></span><i>Desbloquéalo en el anuario 2027 →</i>';lk.querySelector('span').textContent=s.meses[m+1][1]}else lk.style.display='none'
 r.style.display='block';r.scrollIntoView({behavior:'smooth'});window.goatcounter&&goatcounter.count({path:'finish/h27/'+qtSource(),event:true})}
 
 const sampleBox=document.getElementById('sample')
@@ -113,5 +116,5 @@ const hr=document.getElementById('r'),nn=document.getElementById('n')
 const sync=()=>{if(hr.style.display!=='block')return;const name=nn.textContent.replace(/^\S+\s+/,'').trim()
  const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  put(hr,'📲 Envíaselo a alguien de '+name,()=>share('h27','Mira el horóscopo de enero para '+name+' 👀','?signo='+slug))}
-hr&&nn&&!st&&new MutationObserver(sync).observe(hr,{attributes:true,childList:true,subtree:true})
+if(hr&&nn&&!st){new MutationObserver(sync).observe(hr,{attributes:true,childList:true,subtree:true});sync()}  // sync(): signo ya elegido por ?signo=
 })()</script>
