@@ -113,10 +113,18 @@ profiles.logic=logic
 catalog.push(['logic',199,'Lógica visual|Visual logic','Completa seis series de formas, letras y números. El informe comenta cada elección y explica la regla.|Finish six shape, letter and number patterns. Review your picks and the reasoning behind each answer.','2 min'])
 catalog.forEach(x=>x[1]=199)
 
+function qtSource(){
+ const p=new URLSearchParams(location.search)
+ for(const key of ['utm_content','src']){
+  const v=p.get(key)||''
+  if(/^(QTL-(0[1-9]|1\d|20)|H27-(0[1-9]|1[0-2])|bio-(ig|tt|yt|fb)|FBT-(0[1-9]|1[0-2]))$/.test(v))return v
+ }
+ return 'direct'
+}
 function track(event,product=id){
  if(preview||owned||!meter||location.protocol!=='https:')return
  const src=params.get('utm_content')||''
- const tag=/^QTL-(0[1-9]|1[0-9]|20)$/.test(src)?src:'direct'
+ const tag=qtSource()
  const send=()=>window.goatcounter?.count?.({path:event+'/'+product+'/'+tag,title:event+' '+product,event:true})
  document.readyState==='complete'?send():addEventListener('load',send)
 }
@@ -264,7 +272,7 @@ function start(k){
  id=k;track('start',id);step=0;answers=[];alias=''
  const x=item()
  wrap('<div class="k">QuizTally / '+x[4]+'</div><h1>'+(id==='astro'?t(themes[topicIndex]):t(x[2]))+'</h1><p>'+t(x[3])+'</p><div class="note">'+t('Empezar es gratis. Informe completo opcional · |Free to start. Optional full report · ')+price(x)+t(' en un pago único.| one time.')+'</div><p class="muted">'+note()+' '+statusLine()+'</p>'+button('begin',t('Continuar →|Continue →'))+' '+button('exit',t('Volver|Back'),'back'))
- on('begin',()=>id==='astro'?birth():ask());on('exit',home)
+ on('begin',()=>{track('begin',id==='astro'?['love','money','future'][topicIndex]:id);id==='astro'?birth():ask()});on('exit',home)
 }
 function birth(){
  const options=n=>Array.from({length:n},(_,j)=>'<option>'+(j+1)+'</option>').join('')
@@ -334,11 +342,11 @@ function qtResult(){
 }
 
 function gate(){
- track('finish',id)
+ track('finish',id==='astro'?['love','money','future'][answers[2]]:id)
  const x=item()
  wrap('<div class="k">'+t('Datos completados|All set')+'</div><h1>'+(id==='astro'?t(themes[topicIndex]):t(x[2]))+'</h1><div class="note">'+previewLine()+'</div><p>'+t(x[3])+'</p><label>'+t('Nombre para el documento (opcional)|Name for your document (optional)')+'<input autocomplete="off" id="alias" maxlength="32"></label><p>'+note()+'</p><div class="note">'+(owned?'':price(x)+t(' · Pago único. | · One-time payment. '))+statusLine()+'</div>'+(unlocked()?button('open',(owned?t('Generar mi informe|Generate my report'):t('Ver informe de prueba|Preview report'))):available.includes(id)?button('pay',t('Simular pago · |Test payment · ')+price(x)):'')+'<div class="end">'+button('prev',t('Revisar|Review'),'back')+button('done',t('Volver al inicio|Home'),'back')+'</div>')
  transfer();$('alias').value=alias;if(!unlocked()&&!available.includes(id))$('alias').parentElement.hidden=true;on('prev',back);on('done',home)
- if(id==='choice')qtResult()
+ qtResult()
  if($('open'))on('open',()=>{alias=$('alias').value.trim();display()})
  if($('pay'))on('pay',()=>{sessionStorage.setItem('qtDraft',JSON.stringify({id,answers,lang,alias:$('alias').value.trim()}));location.href='/checkout/'+id})
 }
@@ -367,4 +375,4 @@ if(available.length)try{
  if(data&&access.includes(data.id)&&catalog.some(x=>x[0]===data.id)){id=data.id;answers=data.answers;lang=Number(data.lang===1);alias=String(data.alias).slice(0,32);display();sessionStorage.removeItem('qtDraft')}
 }catch{home()}
 
-</script><script>window.goatcounter={path:p=>{const c=new URLSearchParams(location.search).get("utm_content");return c?p+(p.includes("?")?"&":"?")+"src="+c:p}}</script><script data-goatcounter="https://quiztally.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+</script><script>window.goatcounter={path:p=>{const c=qtSource();return c?p+(p.includes("?")?"&":"?")+"src="+c:p}}</script><script data-goatcounter="https://quiztally.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
