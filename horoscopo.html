@@ -92,4 +92,26 @@ if(selected>=0)g.children[selected].click()
 </script>
 <script>window.goatcounter={path:p=>{const c=qtSource();return c?p+(p.includes("?")?"&":"?")+"src="+c:p}}</script>
 <script data-goatcounter="https://quiztally.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</html>
+</html><!-- Botón «Reta a un amigo»: reto3, resultado de tests y horóscopo. Inyectado por publicar_web.py (SHARE). -->
+<style>.qtsh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 4px;padding:14px;border:0;border-radius:14px;background:#25d366!important;color:#06301a!important;font:800 17px system-ui,sans-serif!important;justify-content:center!important;cursor:pointer;box-shadow:0 5px 0 #179447!important}.qtsh:active{transform:translateY(3px);box-shadow:0 2px 0 #179447}</style>
+<script>(()=>{
+const src=()=>{try{return qtSource()}catch(e){return 'direct'}}
+const count=p=>window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,event:true})
+const base=location.origin+location.pathname
+// Se mide como share/<dónde>/<fuente>; quien llega por el enlace trae src=sh-<dónde>.
+function share(where,text,q){const url=base+q+(q?'&':'?')+'src=sh-'+where;count('share/'+where+'/'+src())
+ if(navigator.share)navigator.share({text,url}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank')}
+function put(el,label,fn){if(!el)return;let b=el.querySelector('.qtsh');if(!b){b=document.createElement('button');b.type='button';b.className='qtsh';el.append(b)}
+ if(b.textContent!==label)b.textContent=label;b.onclick=fn}
+const r3=document.getElementById('r3b')
+r3&&new MutationObserver(()=>{const big=r3.querySelector('.big');if(big)put(r3,'📲 Reta a un amigo',()=>share('reto','He sacado '+big.textContent+' en el reto de 3 preguntas de QuizTally. ¿Me superas?',''))}).observe(r3,{childList:true})
+const st=document.getElementById('stage'),test=new URLSearchParams(location.search).get('test')
+st&&test&&new MutationObserver(()=>{const s=st.querySelector('section.qt');if(!s)return
+ put(s.querySelector('.cover')||s,'📲 Reta a un amigo',()=>{const mk=s.querySelector('.mark'),h=s.querySelector('h1,h2')
+  share('test','Mi resultado en «'+(h?h.textContent.trim():'QuizTally')+'»: '+(mk?mk.textContent.trim():'')+'. ¿Te atreves?','?test='+encodeURIComponent(test))})}).observe(st,{childList:true,subtree:true})
+const hr=document.getElementById('r'),nn=document.getElementById('n')
+const sync=()=>{if(hr.style.display!=='block')return;const name=nn.textContent.replace(/^\S+\s+/,'').trim()
+ const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ put(hr,'📲 Envíaselo a alguien de '+name,()=>share('h27','Mira el horóscopo de enero para '+name+' 👀','?signo='+slug))}
+hr&&nn&&!st&&new MutationObserver(sync).observe(hr,{attributes:true,childList:true,subtree:true})
+})()</script>
