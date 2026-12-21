@@ -482,6 +482,21 @@ publicar_web.py la inyecta antes de </body> si TESTS2=True. Solo añade clases y
 #stage .q2r>*:not(.cover){animation:q2up .5s both}
 #stage .q2r>*:nth-child(2){animation-delay:.2s}#stage .q2r>*:nth-child(3){animation-delay:.32s}#stage .q2r>*:nth-child(4){animation-delay:.44s}
 #stage .q2r a[href*="payhip"],#stage .q2r #order{transition:transform .12s;animation:q2glow 2.4s 1.2s ease-in-out infinite}
+#stage .q2b,#stage .q2m{background:#221a45;color:#fff;border:0;box-shadow:0 18px 40px -18px #221a4599}
+#stage .q2b h2,#stage .q2m h2{color:#fff;font-size:clamp(26px,7vw,36px)}
+#stage .q2b label{color:#deff59;font-weight:700;font-size:14px;letter-spacing:.04em}
+#stage .q2b select{display:block;width:100%;margin-top:6px;background:#fff7ec;color:#1b1535;border:0;border-radius:14px;padding:13px 12px;font:650 17px system-ui;box-shadow:0 4px 0 #d9cfe9}
+#stage .q2b .muted{color:#ffffffa8}#stage .q2b #error{color:#ff9d8a}
+#stage .q2b .go,#stage .q2m #options .go{background:#deff59;color:#100d26;border:0;font-weight:800;box-shadow:0 6px 0 #9fbf1f;transition:transform .12s,box-shadow .12s}
+#stage .q2b .go{width:100%;font-size:18px;padding:16px;border-radius:16px;margin-top:8px}
+#stage .q2m .k{display:inline-block;background:#deff59;color:#100d26;padding:6px 10px;border-radius:99px;font-size:12px;letter-spacing:.1em}
+#stage .q2m .digits{font:900 clamp(40px,13vw,64px)/1.1 ui-monospace,Consolas,monospace;color:#deff59;letter-spacing:.08em;text-align:center;margin:18px 0;text-shadow:0 0 24px #deff5966;animation:q2pop .45s both}
+#stage .q2m #options{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+#stage .q2m #options p{grid-column:1/-1;color:#ffffffb3;text-align:center}
+#stage .q2m #options .go{background:#fff7ec;box-shadow:0 5px 0 #d9cfe9;font-size:22px;padding:14px 0;border-radius:14px;margin:0;animation:q2up .35s both}
+#stage .q2m #options .go:active,#stage .q2b .go:active{transform:translateY(4px);box-shadow:0 1px 0 #9fbf1f}
+#stage .q2m #options .go:only-of-type{grid-column:1/-1;background:#deff59;box-shadow:0 6px 0 #9fbf1f;font-size:18px;padding:15px}
+#stage .q2b .row{display:flex;gap:12px}#stage .q2b .row label{flex:1}
 .q2conf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:q2fall linear forwards}
 @keyframes q2up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes q2side{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
@@ -506,6 +521,8 @@ function dress(){const sec=stage.querySelector(':scope>section');if(!sec)return
  if(sec.classList.contains('sheet')&&sec.querySelector('.choice')){
   sec.classList.add('q2q');sec.querySelectorAll('.choice').forEach(b=>{const t=b.textContent.replace(b.querySelector('i')?.textContent||'','').trim();if(t.length<=3)b.classList.add('glyph')})
  }else if(sec.classList.contains('sheet')&&sec.querySelector('#begin'))sec.classList.add('q2i')
+ else if(sec.classList.contains('sheet')&&sec.querySelector('#birth'))sec.classList.add('q2b')
+ else if(sec.classList.contains('sheet')&&sec.querySelector('#digits'))sec.classList.add('q2m')
  else if(sec.classList.contains('qt')){sec.classList.add('q2r');const mk=sec.querySelector('.mark')
   const m=mk&&countUp(mk);const ratio=m&&m[4]?(+m[2])/(+m[4]):1;setTimeout(()=>confetti(ratio>=.5?46:18),450)}
  else return
