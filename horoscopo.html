@@ -14,7 +14,9 @@ button.on{border-color:#deff59;background:#2a2350}
 .mes{font-size:21px;margin:14px 0}.frase{font-style:italic;border-left:4px solid #ff7eb0;padding-left:12px;color:#3b3760}
 .cta{display:block;text-align:center;background:#673df6;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px;border-radius:14px;margin-top:18px}
 #r .cta small{display:block;font-weight:400;font-size:15px;color:#e6defc}
-.lock{display:block;margin:16px 0 0;padding:14px 16px;border:2px dashed #c9bff0;border-radius:14px;color:#1d1b3a;text-decoration:none;background:#f6f3ff}.lock b{display:block;font-size:15px;color:#673df6}.lock span{display:block;filter:blur(5px);user-select:none;margin:6px 0}.lock i{font-style:normal;font-weight:700;font-size:15px}
+.lock{display:block;margin:16px 0 0;padding:14px 16px;border:2px dashed #c9bff0;border-radius:14px;color:#1d1b3a;text-decoration:none;background:#f6f3ff}.lock b{display:block;font-size:15px;color:#673df6}.lock span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;filter:blur(5px);user-select:none;margin:6px 0}.lock i{font-style:normal;font-weight:700;font-size:15px}
+#buy{position:sticky;bottom:10px;z-index:1;font-size:17px;line-height:1.3;padding:12px 6px;box-shadow:0 6px 18px #100d2655}#buy small{font-size:14px}
+#sample{margin:20px 0 0;font-size:16px}#sample summary{cursor:pointer;font-weight:700}#sample table{border-collapse:collapse;width:100%}#sample td{padding:8px 4px;border-top:1px solid #e4e0f5;vertical-align:top}#sample td:first-child{font-weight:700;font-size:14px;color:#673df6;width:88px}#sample .no{filter:blur(5px);user-select:none}
 footer{font-size:13px;color:#8a86a8;margin-top:30px}a{color:#deff59}
 </style><main>
 <div class="k">QUIZTALLY · HORÓSCOPO</div><h1>Tu horóscopo de <span id="mm"></span>, gratis</h1>
@@ -22,47 +24,10 @@ footer{font-size:13px;color:#8a86a8;margin-top:30px}a{color:#deff59}
 <section id="r"><h2 id="n"></h2><small id="f"></small><p class="mes" id="t"></p>
 <p><b>Tu 2027 en una frase:</b></p><p class="frase" id="fr"></p>
 <a class="lock" id="lk" href="https://payhip.com/b/s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27lock/'+qtSource(),event:true})"></a>
-<details id="sample" style="margin:22px 0;text-align:left;background:#fff;color:#201938;padding:18px;border-radius:16px">
-<summary style="cursor:pointer;font-weight:bold">Ver una página del PDF · Aries</summary>
-<p>Una de las 26 páginas. El mismo libro incluye los doce signos, para ti y para compartir la lectura en casa.</p>
-<small>Versión para móvil · Desliza para leer los 12 meses</small>
-<iframe sandbox title="Muestra del calendario de Aries" style="width:100%;height:min(430px,55vh);border:none" srcdoc="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
-@page{size:A4;margin:0}*{box-sizing:border-box}
-body{margin:0;font:17px/1.6 Georgia,serif;color:#1d1b3a}
-.pg{width:210mm;height:297mm;padding:18mm 18mm 14mm;page-break-after:always;position:relative;overflow:hidden}
-.dark{background:#100d26;color:#fff}
-.k{font:700 11px/1 &#x27;Segoe UI&#x27;,sans-serif;letter-spacing:.18em;color:#673df6}
-.dark .k{color:#deff59}
-h1{font:800 54px/1.05 &#x27;Segoe UI&#x27;,sans-serif;margin:10px 0}
-h2{font:800 40px/1 &#x27;Segoe UI&#x27;,sans-serif;margin:4px 0 2px}
-h3{font:700 15px/1.2 &#x27;Segoe UI&#x27;,sans-serif;color:#673df6;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.08em}
-p{margin:0 0 8px}
-.g{font-family:&#x27;Segoe UI Symbol&#x27;,&#x27;Segoe UI Emoji&#x27;;}
-.big{font-size:130px;line-height:1;color:#deff59}
-.frase{font-size:20px;font-style:italic;border-left:5px solid #ff7eb0;padding-left:14px;margin:14px 0}
-.areas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
-.areas div{background:#f3f0ff;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45}
-.areas b{display:block;font:700 12px &#x27;Segoe UI&#x27;,sans-serif;color:#673df6;letter-spacing:.1em}
-table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.42}
-td{padding:6px 6px;border-bottom:1px solid #e4e0f5;vertical-align:top}
-td:first-child{font:700 13px &#x27;Segoe UI&#x27;,sans-serif;color:#673df6;width:92px}
-.consejo{background:#100d26;color:#fff;border-radius:14px;padding:14px 18px;font-size:17px;margin-top:12px}
-.consejo b{color:#deff59}
-.pie{position:absolute;bottom:8mm;left:18mm;right:18mm;font:11px &#x27;Segoe UI&#x27;,sans-serif;color:#8a86a8}
-.cab{display:flex;align-items:center;gap:18px}
-.cab .g{font-size:76px;color:#673df6}
-.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.idx div{border:1px solid #3a3466;border-radius:12px;padding:10px;font:600 15px &#x27;Segoe UI&#x27;,sans-serif}
-.idx span{font-family:&#x27;Segoe UI Symbol&#x27;,&#x27;Segoe UI Emoji&#x27;;color:#deff59;font-size:24px;margin-right:6px}
-.idx small{display:block;color:#b8b4d8;font-weight:400}
-
-    .pg{width:auto;height:auto;overflow:visible;padding:12px 4px 52px}
-    .pg h2{font-size:23px!important}
-    .pg table,.pg tbody,.pg tr,.pg td,.pg td:first-child{width:100%;display:block}
-    .pg td,.pg td:first-child{border:0;font-size:16px;padding:4px 0;line-height:1.45}
-    .pg tr{border-top:1px solid #ded9e9;padding:8px 0}
-    &lt;/style&gt;&lt;section class=&quot;pg&quot;&gt;&lt;div class=&quot;k&quot;&gt;ARIES · MES A MES&lt;/div&gt;&lt;h2 style=&quot;font-size:32px;margin-bottom:10px&quot;&gt;Tu 2027, mes a mes&lt;/h2&gt;
-&lt;table&gt;&lt;tr&gt;&lt;td&gt;Enero&lt;/td&gt;&lt;td&gt;Tu carrera sube de nivel: muéstrate y pide lo que mereces. Marte retrocede desde el día 10: revisa antes de lanzarte.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Febrero&lt;/td&gt;&lt;td&gt;Amigos y planes en grupo te dan alegría y oportunidades. Eclipse de Sol el día 6: un nuevo comienzo. Mercurio retrocede desde mediados de mes.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Marzo&lt;/td&gt;&lt;td&gt;Mes para descansar y prepararte: tu cumpleaños se acerca. Mercurio vuelve a avanzar a principios de mes; Marte sigue frenado.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Abril&lt;/td&gt;&lt;td&gt;Es tu mes: renueva energía, imagen y propósitos. Brillas más que nunca. Marte retoma la marcha el día 1: vuelve la energía para actuar.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Mayo&lt;/td&gt;&lt;td&gt;Foco en el dinero: ordena cuentas y valora tu trabajo.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Junio&lt;/td&gt;&lt;td&gt;Mes de conversaciones, papeles y escapadas cortas. Mercurio retrocede desde mediados: paciencia con viajes y papeles.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Julio&lt;/td&gt;&lt;td&gt;La casa y la familia piden tu atención. Busca tiempo para los tuyos. A finales de mes Júpiter pasa a Virgo: cambia tu zona de suerte.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Agosto&lt;/td&gt;&lt;td&gt;Mes alegre: amor, diversión y creatividad. Eclipse total de Sol el día 2, visible en el sur de España: el gran momento del año.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Septiembre&lt;/td&gt;&lt;td&gt;Ordena tu rutina y cuida tu salud. El trabajo diario fluye si te organizas.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Octubre&lt;/td&gt;&lt;td&gt;Tu pareja y tus socios son protagonistas. Acuerdos y conversaciones importantes. Mercurio retrocede buena parte del mes: repasa antes de firmar.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Noviembre&lt;/td&gt;&lt;td&gt;Mes para revisar lo compartido: dinero en común, deudas y confianza.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Diciembre&lt;/td&gt;&lt;td&gt;Ganas de aprender, viajar y mirar más lejos. Cierre del año: agradece y siembra deseos para 2028.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;div class=&quot;consejo&quot;&gt;&lt;b&gt;Tu consejo para 2027:&lt;/b&gt; Ve despacio: lo que construyas con calma, durará.&lt;/div&gt;&lt;div class=&quot;pie&quot;&gt;QuizTally · Tally Studio — Tu horóscopo 2027. Contenido de entretenimiento basado en la astrología tradicional; no sustituye consejo profesional.&lt;/div&gt;&lt;/section&gt;"></iframe></details><a class="cta" id="buy" href="https://payhip.com/b/s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27/'+qtSource(),event:true})">Descargar el anuario 2027 · 2,99 €<small>Los 12 signos, mes a mes, en PDF. Pago único.</small></a></section>
+<a class="cta" id="buy" href="https://payhip.com/b/s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27/'+qtSource(),event:true})">Descargar el anuario 2027 · 2,99&nbsp;€<small>12 signos, mes a mes · PDF · Pago único</small></a>
+<details id="sample"><summary>Ver la página de <span id="sn"></span> en el PDF</summary>
+<p>Una de las 26 páginas, con dos meses abiertos. El libro completo incluye los doce signos, para ti y para compartir la lectura en casa.</p>
+<table id="sm"></table></details></section>
 <footer>Solo entretenimiento, basado en la astrología tradicional. <a href="./">Más tests gratis de QuizTally</a></footer></main>
 <script>
 function qtSource(){
@@ -80,8 +45,11 @@ const g=document.getElementById('g')
 D.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+s.glifo+'</span>'+s.nombre;b.onclick=()=>show(i,b);g.append(b)})
 function show(i,b){const s=D[i];document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')
 n.textContent=s.glifo+' '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase
-if(m<11){lk.innerHTML='<b>🔒 '+s.nombre+' en '+M[m+1]+'</b><span></span><i>Desbloquéalo en el anuario 2027 →</i>';lk.querySelector('span').textContent=s.meses[m+1][1]}else lk.style.display='none'
-r.style.display='block';r.scrollIntoView({behavior:'smooth'});window.goatcounter&&goatcounter.count({path:'finish/h27/'+qtSource(),event:true})}
+if(m<11){lk.innerHTML='<b>🔒 '+s.nombre+' en '+M[m+1]+'</b><span aria-hidden="true"></span><i>Desbloquéalo en el anuario 2027 →</i>';lk.querySelector('span').textContent=s.meses[m+1][1]}else lk.style.display='none'
+sn.textContent=s.nombre;sm.replaceChildren(...s.meses.map(([mes,txt],k)=>{const tr=document.createElement('tr'),a=tr.insertCell(),c=tr.insertCell();a.textContent=mes;c.textContent=txt;if(k!==m&&k!==(m+3)%12){c.className='no';c.setAttribute('aria-hidden','true')}return tr}))
+r.style.display='block';r.scrollIntoView({behavior:'smooth'});hit('finish/h27/'+qtSource())}
+// Con ?signo= la lectura se abre antes de cargar count.js: esperar a load para no perder el evento.
+function hit(path){const go=()=>window.goatcounter?.count?.({path,event:true});window.goatcounter?.count?go():addEventListener('load',go,{once:true})}
 
 const sampleBox=document.getElementById('sample')
 sampleBox.ontoggle=()=>{
