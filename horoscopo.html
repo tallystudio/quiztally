@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:type" content="website"><meta property="og:title" content="Tu horóscopo del mes gratis · QuizTally"><meta property="og:description" content="Horóscopo gratis del mes para los 12 signos y tu año 2027 completo, mes a mes."><meta property="og:url" content="https://tallystudio.github.io/quiztally/horoscopo.html"><meta property="og:image" content="https://tallystudio.github.io/quiztally/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:type" content="website"><meta property="og:title" content="Tu horóscopo del mes gratis · QuizTally"><meta property="og:description" content="Horóscopo gratis del mes para los 12 signos y tu año 2027 completo, mes a mes."><meta property="og:url" content="https://tallystudio.github.io/quiztally/horoscopo.html"><meta property="og:image" content="https://tallystudio.github.io/quiztally/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='170 137 720 720'><circle cx='530' cy='497' r='359' fill='%23deff59'/><circle cx='530' cy='497' r='216' fill='%23100d26'/><rect x='396' y='398' width='94' height='188' rx='47' fill='white'/><rect x='563' y='398' width='94' height='188' rx='47' fill='white'/></svg>">
 <title>Tu horóscopo del mes gratis · QuizTally</title><link rel="canonical" href="https://tallystudio.github.io/quiztally/horoscopo.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tu horóscopo del mes gratis · QuizTally", "description": "Horóscopo gratis del mes para los 12 signos y tu año 2027 completo, mes a mes.", "url": "https://tallystudio.github.io/quiztally/horoscopo.html", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "Tally Studio"}}</script><meta name="description" content="Horóscopo gratis del mes para los 12 signos y tu año 2027 completo.">
 <style>
 body{margin:0;font:19px/1.55 system-ui,Segoe UI,sans-serif;background:#100d26;color:#fff}
@@ -18,7 +18,53 @@ button.on{border-color:#deff59;background:#2a2350}
 #buy{position:sticky;bottom:10px;z-index:1;font-size:17px;line-height:1.3;padding:12px 6px;box-shadow:0 6px 18px #100d2655}#buy small{font-size:14px}
 #sample{margin:20px 0 0;font-size:16px}#sample summary{cursor:pointer;font-weight:700}#sample table{border-collapse:collapse;width:100%}#sample td{padding:8px 4px;border-top:1px solid #e4e0f5;vertical-align:top}#sample td:first-child{font-weight:700;font-size:14px;color:#673df6;width:88px}#sample .no{filter:blur(5px);user-select:none}
 footer{font-size:13px;color:#8a86a8;margin-top:30px}a{color:#deff59}
-</style><main>
+</style><!-- Web 2.0: menú y aspecto común de index, juegos y horóscopo. Lo inyecta publicar_web.py (WEB2). -->
+<style>
+:root{color-scheme:dark}
+html{scroll-padding-top:110px}
+body.w2{background:#100d26;color:#fff;font-family:system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+#w2h{position:sticky;top:0;z-index:20;background:#100d26;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;max-width:none;margin:0;padding:10px max(16px,calc((100vw - 1160px)/2))}
+#w2h>button,#w2h>a{border:0;background:none;color:#fff;box-shadow:none}
+#w2h .logo{display:flex;align-items:center;gap:9px;padding:0;min-height:44px;font:italic 900 25px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:-.045em;text-decoration:none}
+#w2h .logo svg{width:38px;height:42px;flex:none}
+#w2h #lang{order:3;min-height:44px;min-width:48px;padding:0 12px;border:1px solid #ffffff55;border-radius:99px;font:700 14px/1 system-ui}
+#w2h nav{order:2;display:flex;gap:6px;margin-left:auto}
+#w2h nav a{display:grid;place-items:center;min-height:44px;padding:0 18px;border:0;border-radius:99px;color:#fff;background:#ffffff14;font:700 16px/1 system-ui;text-decoration:none}
+#w2h nav a:hover{background:#ffffff2b}#w2h nav a.on{background:#deff59;color:#100d26}
+@media(max-width:740px){#w2h nav{order:4;width:100%;margin:0}#w2h nav a{flex:1;padding:0 6px;font-size:15px}}
+.w2 :focus-visible{outline:3px solid #ff7eb0;outline-offset:3px}
+.w2 #stage:focus{outline:0}
+@media(prefers-reduced-motion:reduce){.w2 *{animation:none!important;transition:none!important}}
+/* juegos */
+body.w2.portal .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}body.w2.portal .tabs button{flex:none}
+/* horóscopo: al leer un signo, los doce pasan a una tira y la lectura queda arriba */
+body.leido #g{display:flex;overflow-x:auto;gap:8px;margin:12px 0;padding:3px 3px 8px}
+body.leido #g button{flex:0 0 92px;padding:8px 4px;font-size:14px}body.leido #g span{font-size:26px}
+body.leido #r{scroll-margin-top:250px}body.leido main>.k,body.leido main>h1+p{display:none}body.leido h1{font-size:24px;margin:0}
+.sigue{display:grid;gap:10px;margin:18px 0 0}.sigue a{display:flex;justify-content:space-between;gap:12px;padding:17px 18px;border-radius:16px;background:#ff7eb0;color:#100d26;font:800 18px/1.25 system-ui;text-decoration:none}.sigue a+a{background:#deff59}
+</style>
+<script>addEventListener('DOMContentLoaded',()=>{
+const page=location.pathname.split('/').pop().replace('.html','')||'index',h=document.querySelector('header')||document.createElement('header')
+document.body.classList.add('w2');new MutationObserver(()=>document.body.classList.contains('w2')||document.body.classList.add('w2')).observe(document.body,{attributes:true,attributeFilter:['class']})
+h.id='w2h';if(!h.isConnected)document.body.prepend(h)
+const bot=document.getElementById('w2bot').innerHTML
+let logo=h.querySelector('#logo,#home');if(logo){logo.querySelector('img')?.remove();logo.insertAdjacentHTML('afterbegin',bot)}else{h.insertAdjacentHTML('afterbegin','<a class="logo" href="./">'+bot+'QuizTally</a>');logo=h.firstChild}
+logo.classList.add('logo');if(page==='juegos')logo.addEventListener('click',e=>{e.stopImmediatePropagation();go('./')},true)
+const nav=document.createElement('nav');h.append(nav)
+const en=()=>document.documentElement.lang==='en'
+const draw=()=>{nav.innerHTML=[['./#tests','Tests','index'],['juegos.html',en()?'Games':'Juegos','juegos'],['horoscopo.html',en()?'Horoscope':'Horóscopo','horoscopo']].map(([u,n,p])=>'<a href="'+u+'"'+(p===page?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
+draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+// La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
+const P=new URLSearchParams(location.search)
+function go(u){const x=new URL(u,location.href);for(const k of['utm_content','src'])if(P.get(k)&&!x.searchParams.has(k))x.searchParams.set(k,P.get(k));if(en()&&!x.searchParams.has('lang'))x.searchParams.set('lang','en');location.href=x}
+addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|index)/.test(a.getAttribute('href')))return
+ e.preventDefault();const u=a.getAttribute('href')
+ if(page==='index'&&u==='./#tests'){if(!document.getElementById('tests'))home();document.getElementById('tests').scrollIntoView();return}
+ go(u)})
+if(page==='index'&&location.hash==='#tests')document.getElementById('tests')?.scrollIntoView()
+})</script>
+<template id="w2bot"><svg viewBox="165 130 760 845" aria-hidden="true"><circle cx="530" cy="530" r="359" fill="#080615"/><circle cx="530" cy="497" r="359" fill="#deff59"/><circle cx="530" cy="497" r="216" fill="#100d26"/><g class="ojos"><rect x="396" y="398" width="94" height="188" rx="47" fill="#fff"/><rect x="563" y="398" width="94" height="188" rx="47" fill="#fff"/><circle cx="456" cy="454" r="25" fill="#100d26"/><circle cx="623" cy="454" r="25" fill="#100d26"/></g><path d="M600 640 783 648 742 736H895L673 940 713 802H583Z" fill="#ff7eb0" stroke="#100d26" stroke-width="22"/></svg></template>
+<main>
 <div class="k">QUIZTALLY · HORÓSCOPO</div><h1>Tu horóscopo de <span id="mm"></span>, gratis</h1>
 <p>Elige tu signo.</p><div class="grid" id="g"></div>
 <section id="r"><h2 id="n"></h2><small id="f"></small><p class="mes" id="t"></p>
@@ -27,7 +73,7 @@ footer{font-size:13px;color:#8a86a8;margin-top:30px}a{color:#deff59}
 <a class="cta" id="buy" href="https://payhip.com/b/s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27/'+qtSource(),event:true})">Descargar el anuario 2027 · 2,99&nbsp;€<small>12 signos, mes a mes · PDF · Pago único</small></a>
 <details id="sample"><summary>Ver la página de <span id="sn"></span> en el PDF</summary>
 <p>Una de las 26 páginas, con dos meses abiertos. El libro completo incluye los doce signos, para ti y para compartir la lectura en casa.</p>
-<table id="sm"></table></details></section>
+<table id="sm"></table></details></section><div class="sigue"><a href="./?test=astro&topic=love"><span>¿Qué buscas en el amor?</span><span>Gratis →</span></a><a href="./"><span>3 preguntas. ¿Las aciertas todas?</span><span>Jugar →</span></a></div>
 <footer>Solo entretenimiento, basado en la astrología tradicional. <a href="./">Más tests gratis de QuizTally</a></footer></main>
 <script>
 function qtSource(){
@@ -43,8 +89,8 @@ const now=new Date(),m=now.getFullYear()<2027?0:now.getFullYear()>2027?11:now.ge
 document.getElementById('mm').textContent=M[m]+' 2027'
 const g=document.getElementById('g')
 D.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+s.glifo+'</span>'+s.nombre;b.onclick=()=>show(i,b);g.append(b)})
-function show(i,b){const s=D[i];document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')
-n.textContent=s.glifo+' '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase
+function show(i,b){const s=D[i];document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.body.classList.add('leido');b.scrollIntoView({block:'nearest',inline:'center'})
+n.textContent=s.glifo+'\uFE0E '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase
 if(m<11){lk.innerHTML='<b>🔒 '+s.nombre+' en '+M[m+1]+'</b><span aria-hidden="true"></span><i>Desbloquéalo en el anuario 2027 →</i>';lk.querySelector('span').textContent=s.meses[m+1][1]}else lk.style.display='none'
 sn.textContent=s.nombre;sm.replaceChildren(...s.meses.map(([mes,txt],k)=>{const tr=document.createElement('tr'),a=tr.insertCell(),c=tr.insertCell();a.textContent=mes;c.textContent=txt;if(k!==m&&k!==(m+3)%12){c.className='no';c.setAttribute('aria-hidden','true')}return tr}))
 r.style.display='block';r.scrollIntoView({behavior:'smooth'});hit('finish/h27/'+qtSource())}
@@ -76,10 +122,10 @@ function put(el,label,fn){if(!el)return;let b=el.querySelector('.qtsh');if(!b){b
  if(b.textContent!==label)b.textContent=label;b.onclick=fn}
 const r3=document.getElementById('r3b')
 r3&&new MutationObserver(()=>{const big=r3.querySelector('.big');if(big)put(r3,'📲 Reta a un amigo',()=>share('reto','He sacado '+big.textContent+' en el reto de 3 preguntas de QuizTally. ¿Me superas?',''))}).observe(r3,{childList:true})
-const st=document.getElementById('stage'),test=new URLSearchParams(location.search).get('test')
-st&&test&&new MutationObserver(()=>{const s=st.querySelector('section.qt');if(!s)return
+const st=document.getElementById('stage'),test=()=>id+(id==='astro'?'&topic='+['love','money','future'][answers[2]]:'')
+st&&new MutationObserver(()=>{const s=st.querySelector('section.qt');if(!s)return
  put(s.querySelector('.cover')||s,'📲 Reta a un amigo',()=>{const mk=s.querySelector('.mark'),h=s.querySelector('h1,h2')
-  share('test','Mi resultado en «'+(h?h.textContent.trim():'QuizTally')+'»: '+(mk?mk.textContent.trim():'')+'. ¿Te atreves?','?test='+encodeURIComponent(test))})}).observe(st,{childList:true,subtree:true})
+  share('test','Mi resultado en «'+(h?h.textContent.trim():'QuizTally')+'»: '+(mk?mk.textContent.trim():'')+'. ¿Te atreves?','?test='+test())})}).observe(st,{childList:true,subtree:true})
 const hr=document.getElementById('r'),nn=document.getElementById('n')
 const sync=()=>{if(hr.style.display!=='block')return;const name=nn.textContent.replace(/^\S+\s+/,'').trim()
  const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
