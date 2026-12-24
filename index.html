@@ -507,7 +507,7 @@ function transfer(){
  if(unlocked())return
  const sku=id==='astro'?['love','money','future'][answers[2]]:id
  const url=links[sku]
- $('done').parentNode.insertAdjacentHTML('beforebegin','<section class="note"><b>'+t('Conserva tu resultado|Keep your result')+'</b><p>'+t('Guarda este archivo privado en tu dispositivo. Contiene tus respuestas. No lo compartas. Tras la compra recibes un enlace para abrir tu informe en este mismo móvil u ordenador; ahí puedes cargar este archivo o responder de nuevo. Tus respuestas no se envían a la tienda.|Save this private file on your device. It contains your answers. Do not share it. After purchase you get a link to open your report on this phone or computer; load this file there or answer again. Your answers are never sent to the store.')+'</p>'+button('saveQT',t('Guardar respuestas|Save answers'),'back')+(url?'<p><a class="go" id="order" href="https://payhip.com/b/'+url+'" rel="noopener noreferrer" target="_blank">'+t('Comprar informe · |Buy report · ')+price(item())+'</a></p>':'')+'</section>')
+ $('done').parentNode.insertAdjacentHTML('beforebegin','<section class="note"><b>'+t('Conserva tu resultado|Keep your result')+'</b><p>'+t('Guarda este archivo privado en tu dispositivo. Contiene tus respuestas. No lo compartas. Tras la compra recibes un enlace para abrir tu informe en este mismo móvil u ordenador; ahí puedes cargar este archivo o responder de nuevo. Tus respuestas no se envían a la tienda.|Save this private file on your device. It contains your answers. Do not share it. After purchase you get a link to open your report on this phone or computer; load this file there or answer again. Your answers are never sent to the store.')+'</p>'+button('saveQT',t('Guardar respuestas|Save answers'),'back')+(url?'<p><a class="go" id="order" href="https://payhip.com/buy?link='+url+'" rel="noopener noreferrer" target="_blank">'+t('Comprar informe · |Buy report · ')+price(item())+'</a></p>':'')+'</section>')
  on('saveQT',()=>{
  const link=document.createElement('a');link.download='QuizTally-'+sku+'.json'
  link.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,sku,answers,seed:semilla})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
@@ -543,7 +543,7 @@ function storeCards(){
  }).join('')+'</div>'
  zone.id='stars';$('stage').insertBefore(zone,$('stage').querySelector('.muted'))
  blocks.forEach(([sku])=>on('card-'+sku,()=>{const ix=['love','money','future'].indexOf(sku);topicIndex=Math.max(0,ix);start(ix<0?sku:'astro')}))
- $('stage').insertAdjacentHTML('beforeend','<section class="tools"><h2>'+t('Más herramientas|More tools')+'</h2><p>'+t('Para corte láser y grabado|For laser cutting and engraving')+'</p><div class="end"><a href="https://payhip.com/b/whL08">PanelTally ↗</a><a href="https://payhip.com/b/Ao5XW">PanelTally Lite ↗</a><a href="https://payhip.com/b/qU1vj">NameTally ↗</a></div></section>')
+ $('stage').insertAdjacentHTML('beforeend','<section class="tools"><h2>'+t('Más herramientas|More tools')+'</h2><p>'+t('Para corte láser y grabado|For laser cutting and engraving')+'</p><div class="end"><a href="https://payhip.com/buy?link=whL08">PanelTally ↗</a><a href="https://payhip.com/buy?link=Ao5XW">PanelTally Lite ↗</a><a href="https://payhip.com/buy?link=qU1vj">NameTally ↗</a></div></section>')
 }
 
 let memoryTimer

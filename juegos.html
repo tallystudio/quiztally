@@ -249,7 +249,7 @@ function offer(){
 
  phase='offer'
 
- show('<section class="game duel"><div class="eyebrow">QUIZTALLY / '+t('PACK PARA AMIGOS|FRIENDS PACK')+'</div><h1>'+t('Noche de retos|Game night')+'</h1><p>'+t('Un móvil, dos jugadores. ¿Coincidís en lo que haríais con un día libre? Responded por turnos sin ver lo que elige el otro.|One phone, two players. Would you spend a day off the same way? Take turns without seeing each other’s picks.')+'</p>'+sets.filter(o=>o.price).map(o=>'<p>'+btn('try'+o.id,o.name+' ↗')+' '+o.total+' '+t('preguntas|questions')+'</p>').join('')+'<p>'+t('26 preguntas, resultados, informes y tarjetas PNG. Archivo HTML para abrir en un navegador de ordenador, sin cuenta ni suscripción. Los resultados son solo por diversión.|26 questions, results, reports and PNG cards. HTML file for a desktop browser. No account or subscription. Just for fun.')+'</p>'+(pack?t('Pack completo incluido.|Full pack included.'):commerce.pack?'<a class="solid" href="https://payhip.com/b/'+commerce.pack+'">'+t('Comprar por 1,99 €|Buy for €1.99')+'</a>':t('Precio previsto 1,99 € · Venta aún no disponible. Prueba tres preguntas gratis en cada juego.|Planned price €1.99 · Sales not open yet. Try three free questions in each game.'))+'<p>'+btn('lobby',t('Volver|Back'))+'</p></section>')
+ show('<section class="game duel"><div class="eyebrow">QUIZTALLY / '+t('PACK PARA AMIGOS|FRIENDS PACK')+'</div><h1>'+t('Noche de retos|Game night')+'</h1><p>'+t('Un móvil, dos jugadores. ¿Coincidís en lo que haríais con un día libre? Responded por turnos sin ver lo que elige el otro.|One phone, two players. Would you spend a day off the same way? Take turns without seeing each other’s picks.')+'</p>'+sets.filter(o=>o.price).map(o=>'<p>'+btn('try'+o.id,o.name+' ↗')+' '+o.total+' '+t('preguntas|questions')+'</p>').join('')+'<p>'+t('26 preguntas, resultados, informes y tarjetas PNG. Archivo HTML para abrir en un navegador de ordenador, sin cuenta ni suscripción. Los resultados son solo por diversión.|26 questions, results, reports and PNG cards. HTML file for a desktop browser. No account or subscription. Just for fun.')+'</p>'+(pack?t('Pack completo incluido.|Full pack included.'):commerce.pack?'<a class="solid" href="https://payhip.com/buy?link='+commerce.pack+'">'+t('Comprar por 1,99 €|Buy for €1.99')+'</a>':t('Precio previsto 1,99 € · Venta aún no disponible. Prueba tres preguntas gratis en cada juego.|Planned price €1.99 · Sales not open yet. Try three free questions in each game.'))+'<p>'+btn('lobby',t('Volver|Back'))+'</p></section>')
 
  sets.filter(o=>o.price).forEach(o=>on('try'+o.id,()=>choose(o.id)));on('lobby',portal)
 
@@ -479,7 +479,7 @@ const edition=typeof MODE==='string'?MODE:'preview'
 
 let full=edition!=='sample'
 
-const url=()=>commerce.pack?'https://payhip.com/b/'+commerce.pack:SERVER&&available.includes(g.id)?'/checkout/'+g.id:/^[a-zA-Z0-9_-]{3,30}$/.test(commerce[g.id]||'')?'https://payhip.com/b/'+commerce[g.id]:''
+const url=()=>commerce.pack?'https://payhip.com/buy?link='+commerce.pack:SERVER&&available.includes(g.id)?'/checkout/'+g.id:/^[a-zA-Z0-9_-]{3,30}$/.test(commerce[g.id]||'')?'https://payhip.com/buy?link='+commerce[g.id]:''
 
 function log(event){
 
@@ -681,4 +681,4 @@ on('home',()=>reset(false));on('lang',()=>reset(true));if(params.has('test'))cho
 const src=()=>{const p=new URLSearchParams(location.search);for(const k of['utm_content','src']){const v=p.get(k)||'';if(/^[A-Za-z0-9-]{2,12}$/.test(v))return v}return'direct'}
 const hit=e=>window.goatcounter?.count?.({path:e+'/'+page+'/'+src(),title:e+' '+page,event:true})
 let started=0
-addEventListener('click',e=>{const a=e.target.closest('a[href*="payhip.com/b/"]');if(a)return hit('payhip');if(!started&&e.target.closest('button')){started=1;hit('start')}},true)})()</script>
+addEventListener('click',e=>{const a=e.target.closest('a[href*="payhip.com/buy?link="]');if(a)return hit('payhip');if(!started&&e.target.closest('button')){started=1;hit('start')}},true)})()</script>
