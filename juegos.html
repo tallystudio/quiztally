@@ -52,12 +52,12 @@ let logo=h.querySelector('#logo,#home');if(logo){logo.querySelector('img')?.remo
 logo.classList.add('logo');if(page==='juegos')logo.addEventListener('click',e=>{e.stopImmediatePropagation();go('./')},true)
 const nav=document.createElement('nav');h.append(nav)
 const en=()=>document.documentElement.lang==='en'
-const draw=()=>{nav.innerHTML=[['./#tests','Tests','index'],['juegos.html',en()?'Games':'Juegos','juegos'],['horoscopo.html',en()?'Horoscope':'Horóscopo','horoscopo']].map(([u,n,p])=>'<a href="'+u+'"'+(p===page?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
+const draw=()=>{nav.innerHTML=[['./#tests','Tests','index'],['juegos.html',en()?'Games':'Juegos','juegos'],['horoscopo.html',en()?'Horoscope':'Horóscopo','horoscopo']].map(([u,n,p])=>'<a href="'+u+'"'+(p===page||p==='horoscopo'&&page==='compatibilidad'?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
 draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 // La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
 const P=new URLSearchParams(location.search)
 function go(u){const x=new URL(u,location.href);for(const k of['utm_content','src'])if(P.get(k)&&!x.searchParams.has(k))x.searchParams.set(k,P.get(k));if(en()&&!x.searchParams.has('lang'))x.searchParams.set('lang','en');location.href=x}
-addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|index)/.test(a.getAttribute('href')))return
+addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|compatibilidad|index)/.test(a.getAttribute('href')))return
  e.preventDefault();const u=a.getAttribute('href')
  if(page==='index'&&u==='./#tests'){if(!document.getElementById('tests'))home();document.getElementById('tests').scrollIntoView();return}
  go(u)})
