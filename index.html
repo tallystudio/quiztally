@@ -357,6 +357,7 @@ if(page==='index'&&location.hash==='#tests')document.getElementById('tests')?.sc
 #r3 .big{font:900 92px/1 system-ui;letter-spacing:-.05em;color:#deff59}#r3 .s{margin:6px 0 18px;font-size:18px}
 #r3 .go,#r3 .sec{display:grid;place-items:center;text-align:center;min-height:54px;padding:10px 14px;border-radius:16px;background:#deff59;color:#100d26;font:800 17px/1.2 system-ui;text-decoration:none}
 #r3 .row{display:flex;gap:10px;margin-top:10px}#r3 .row>*{flex:1;margin:0;justify-content:center;text-align:center}#r3 .sec,#r3 #r3again{background:#ffffff1f;color:#fff;font:700 16px/1.2 system-ui}
+.p2 .pareja{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:9px;background:#ff7eb0;color:#100d26;font:800 clamp(17px,1.8vw,21px)/1.2 system-ui;letter-spacing:-.01em;text-decoration:none}.p2 .pareja span{flex:none;padding:12px 15px;border-radius:14px;background:#100d26;color:#fff;font:800 17px/1.2 system-ui;letter-spacing:0}
 .p2 .signos{background:#deff59;color:#100d26}.p2 .signos div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:22px}
 .p2 .signos a{display:grid;justify-items:center;gap:4px;padding:12px 2px;border-radius:16px;background:#100d26;color:#fff;font:700 14px/1.2 system-ui;text-decoration:none}
 .p2 .signos a:hover{background:#673df6}.p2 .signos a span{font:400 32px/1.1 'Segoe UI Symbol','Noto Sans Symbols2',system-ui;color:#deff59}
@@ -417,7 +418,7 @@ function home(){
  if(owned)return paidHome()
  w2Reto=w2Reto||$('r3')
  const es=!lang,semillaHero=es?0:V.nueva('choice',V.choice),q=V.choice(semillaHero)[0],bot=$('w2bot').innerHTML
- show('<div class="p2"><section class="banda hero2"><div class="bot"><div><h1>'+(es?'3 preguntas. ¿Las aciertas todas?':'Head or gut?')+'</h1><p>'+(es?'Gratis y sin registrarte.':'Six quick questions. Free, no sign-up.')+'</p></div>'+bot+'</div><div class="caja" id="caja">'+
+ show('<div class="p2">'+(es?'<a class="banda pareja" href="compatibilidad.html">❤️ ¿Qué tal os lleváis? Elige dos signos<span>Gratis →</span></a>':'')+'<section class="banda hero2"><div class="bot"><div><h1>'+(es?'3 preguntas. ¿Las aciertas todas?':'Head or gut?')+'</h1><p>'+(es?'Gratis y sin registrarte.':'Six quick questions. Free, no sign-up.')+'</p></div>'+bot+'</div><div class="caja" id="caja">'+
  (es?'':'<div id="r3"><p class="q">'+t(q[0])+'</p>'+t(q[1]).split(';').map((v,i)=>'<button id="pick'+i+'"><b>'+'ABC'[i]+'</b>'+v+'</button>').join('')+'</div>')+'</div></section>'+
  (es?'<section class="banda signos"><h2>¿De qué signo eres?</h2><p>Toca el tuyo y lee tu horóscopo de enero.</p><div>'+w2Signos.map((s,i)=>'<a href="horoscopo.html?signo='+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'"><span aria-hidden="true">'+String.fromCodePoint(0x2648+i)+'\uFE0E</span>'+s+'</a>').join('')+'</div></section>':'')+
  '<section class="banda" id="tests"><h2>'+t('Elige un test|Pick a test')+'</h2><p>'+t('El resultado es gratis. Si luego quieres el informe completo, cuesta 1,99 €, un solo pago.|Your result is free. The optional full report is €1.99, one payment.')+'</p><div class="rejilla">'+
