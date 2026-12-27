@@ -67,7 +67,7 @@ if(page==='index'&&location.hash==='#tests')document.getElementById('tests')?.sc
 <main>
 <div class="k">QUIZTALLY · HORÓSCOPO</div><h1>Tu horóscopo de <span id="mm"></span>, gratis</h1>
 <p>Elige tu signo.</p><div class="grid" id="g"></div>
-<section id="r"><h2 id="n"></h2><small id="f"></small><p class="mes" id="t"></p>
+<section id="r"><h2 id="n"></h2><small id="f"></small><p class="mes" id="t"></p><p id="q3"><b></b></p><p class="mes" id="t3"></p>
 <p><b>Tu 2027 en una frase:</b></p><p class="frase" id="fr"></p>
 <a class="lock" id="lk" href="https://payhip.com/buy?link=s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27lock/'+qtSource(),event:true})"></a>
 <a class="cta" id="buy" href="https://payhip.com/buy?link=s34Ef" onclick="window.goatcounter&&goatcounter.count({path:'checkout/h27/'+qtSource(),event:true})">Descargar el anuario 2027 · 2,99&nbsp;€<small>12 signos, mes a mes · PDF · Pago único</small></a>
@@ -90,7 +90,7 @@ document.getElementById('mm').textContent=M[m]+' 2027'
 const g=document.getElementById('g')
 D.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+s.glifo+'</span>'+s.nombre;b.onclick=()=>show(i,b);g.append(b)})
 function show(i,b){const s=D[i];document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.body.classList.add('leido');b.scrollIntoView({block:'nearest',inline:'center'})
-n.textContent=s.glifo+'\uFE0E '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase
+n.textContent=s.glifo+'\uFE0E '+s.nombre;f.textContent=s.fechas;t.textContent=s.meses[m][1];fr.textContent=s.frase;if(m<9){q3.firstChild.textContent='Y tu '+M[m+3]+', también gratis:';t3.textContent=s.meses[m+3][1]}else q3.hidden=t3.hidden=true
 if(m<11){lk.innerHTML='<b>🔒 '+s.nombre+' en '+M[m+1]+'</b><span aria-hidden="true"></span><i>Desbloquéalo en el anuario 2027 →</i>';lk.querySelector('span').textContent=s.meses[m+1][1]}else lk.style.display='none'
 sn.textContent=s.nombre;sm.replaceChildren(...s.meses.map(([mes,txt],k)=>{const tr=document.createElement('tr'),a=tr.insertCell(),c=tr.insertCell();a.textContent=mes;c.textContent=txt;if(k!==m&&k!==(m+3)%12){c.className='no';c.setAttribute('aria-hidden','true')}return tr}))
 r.style.display='block';r.scrollIntoView({behavior:'smooth'});hit('finish/h27/'+qtSource())}
