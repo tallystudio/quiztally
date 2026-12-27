@@ -64,7 +64,15 @@ addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKe
 if(page==='index'&&location.hash==='#tests')document.getElementById('tests')?.scrollIntoView()
 })</script>
 <template id="w2bot"><svg viewBox="165 130 760 845" aria-hidden="true"><circle cx="530" cy="530" r="359" fill="#080615"/><circle cx="530" cy="497" r="359" fill="#deff59"/><circle cx="530" cy="497" r="216" fill="#100d26"/><g class="ojos"><rect x="396" y="398" width="94" height="188" rx="47" fill="#fff"/><rect x="563" y="398" width="94" height="188" rx="47" fill="#fff"/><circle cx="456" cy="454" r="25" fill="#100d26"/><circle cx="623" cy="454" r="25" fill="#100d26"/></g><path d="M600 640 783 648 742 736H895L673 940 713 802H583Z" fill="#ff7eb0" stroke="#100d26" stroke-width="22"/></svg></template>
-<main>
+<style>
+#pj{background:#100d26;color:#fff;border-radius:18px;padding:22px 18px;margin-top:24px}
+#r #pj h3{color:#deff59;font-size:25px;line-height:1.2;margin:4px 0 10px}#pj p{margin:0 0 12px}
+#pj .kk{font-weight:700;font-size:16px;color:#ff9cc3;margin:0}
+#pj .caja{background:#262050;border-radius:14px;padding:14px 16px;margin:16px 0}#pj .caja p{margin:4px 0 0}
+#pj ul{margin:8px 0 0;padding-left:22px}#pj li{margin-bottom:6px}
+#r #pj .cta{background:#deff59;color:#100d26;font-weight:800;font-size:20px}
+#pj small{display:block;text-align:center;font-size:16px;line-height:1.4;color:#d5d1ef;margin-top:10px}
+</style><main>
 <h1>Compatibilidad de signos: ¿qué tal os lleváis?</h1>
 <p>Elige dos signos: el tuyo y el de tu pareja, tu familia o una amistad.<br><strong>Contenido de entretenimiento.</strong></p>
 <form id="form"><label for="a">Tu signo</label><select id="a" required></select>
@@ -86,6 +94,19 @@ if(location.hostname==='tallystudio.github.io'){const s=document.createElement('
 function hit(e){const path=e+'/compat/'+(origen||'direct'),go=()=>window.goatcounter?.count?.({path,event:true});window.goatcounter?.count?go():addEventListener('load',go,{once:true})}
 const now=new Date(),mes='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ')[now.getFullYear()<2027?0:now.getFullYear()>2027?11:now.getMonth()]
 for(const sel of [$('a'),$('b')]){sel.add(new Option('Elige un signo',''));D.S.forEach((s,i)=>sel.add(new Option(s[1],i)))}
+const PJ={"1-2": {"c": ["Tauro echa raíces. Géminis abre ventanas.", "Tauro quiere saber qué se cena el viernes. Géminis, a dónde iréis el viernes. Y resulta que cenáis fuera, en el sitio de siempre, probando un plato nuevo.", "Eso sois: calma con curiosidad. Tauro da un lugar al que volver y Géminis da motivos para salir.", "Agosto y septiembre, y otra vez en noviembre y diciembre."], "q": ["El plan que cambia", "Géminis improvisa y Tauro ya se había hecho a la idea. Pactad una hora: a partir de ahí, el plan no se toca."], "u": "https://payhip.com/buy?link=gTBP6"}, "1-11": {"c": ["Tauro pone la mesa. Piscis pone las velas.", "Con Tauro siempre hay algo rico en la nevera. Con Piscis, una cena de martes acaba con música y la luz baja. Tenéis un sitio donde se está bien, y se nota al entrar.", "Tauro da suelo y Piscis da ternura. Os cuidáis tanto que a veces se os olvida salir.", "Septiembre, y otra vez en noviembre."], "q": ["El «no me pasa nada»", "Piscis calla para no molestar y Tauro lo toma al pie de la letra. Probad con una nota del uno al diez: «hoy estoy en un cuatro». Con eso basta para empezar."], "u": "https://payhip.com/buy?link=TsOFC"}, "2-7": {"c": ["Géminis pregunta. Escorpio ya lo sabía.", "Géminis cuenta su día con pelos y señales. Escorpio escucha, asiente y tres horas después suelta la pregunta exacta. A veces da miedo, y casi siempre ayuda.", "Géminis le quita peso a las cosas y Escorpio les da fondo. Cuando os reís de lo mismo, no hay quien os pare. Y sí: vais a fases.", "Junio, septiembre y diciembre."], "q": ["La broma", "Géminis suelta un comentario y sigue con lo suyo. Escorpio se queda ahí toda la tarde. Preguntad «¿qué has querido decir?» en el momento."], "u": "https://payhip.com/buy?link=TM8ot"}, "3-7": {"c": ["Os entendéis antes de abrir la boca.", "Cáncer nota que Escorpio ha tenido mal día por cómo cierra la puerta. Escorpio sabe que Cáncer quiere irse de la fiesta sin que diga nada. Os basta una mirada para coger los abrigos.", "Cáncer cuida y Escorpio protege. Con tanta intuición, a veces dais por hecho lo que nadie ha dicho.", "Enero, febrero y noviembre."], "q": ["Las caras largas", "Cáncer se mete en su concha y Escorpio en su cueva. Alguien tiene que salir primero: turnaos, y que nadie lleve la cuenta."], "u": "https://payhip.com/buy?link=6RX2D"}, "4-8": {"c": ["Leo organiza la fiesta. Sagitario trae a los desconocidos.", "Un plan de café acaba en cena, y la cena en un viaje. Con Leo todo se hace a lo grande. Con Sagitario, sin mirar el mapa.", "Os hacéis reír y os dais ánimo. Lo difícil llega un lunes cualquiera, cuando toca poner la lavadora.", "Febrero, abril, agosto y diciembre."], "q": ["Quién manda", "Leo dirige sin darse cuenta y Sagitario se escapa sin avisar. Turnaos: un fin de semana decide Leo y el otro, Sagitario."], "u": "https://payhip.com/buy?link=Weh7i"}, "5-9": {"c": ["Virgo hace la lista. Capricornio ya va por la mitad.", "Llegáis pronto, pagáis a tiempo y sabéis dónde está el paraguas. Otros se ríen de vuestra carpeta de papeles hasta que os la piden prestada.", "Os dais una confianza que mucha gente no conoce. Lo que os falta a veces es perder el tiempo juntos, a propósito.", "Enero, marzo, mayo y septiembre."], "q": ["La crítica", "Virgo corrige para ayudar y Capricornio lo oye como un suspenso. Por cada pega, dos cosas buenas. En serio: contadlas."], "u": "https://payhip.com/buy?link=mZA2u"}}
+function pareja(a,b){
+ $('pj')?.remove();const d=PJ[Math.min(a,b)+'-'+Math.max(a,b)];$('l').hidden=!!d;if(!d)return
+ const s=document.createElement('div');s.id='pj'
+ s.innerHTML=`<p class="kk">Lo vuestro en 2027, en corto</p><h3>${d.c[0]}</h3><p>${d.c[1]}</p><p>${d.c[2]}</p>
+ <p><b>Vuestros mejores meses:</b> ${d.c[3]}</p>
+ <div class="caja"><b>Una discusión que os sonará: ${d.q[0]}</b><p>${d.q[1]}</p></div>
+ <b>En el informe completo:</b><ul><li>Vuestro año mes a mes</li><li>Los meses que piden paciencia</li><li>Cómo quiere cada signo y qué le duele</li><li>Las otras dos discusiones y cómo pararlas</li><li>Cinco preguntas para una noche sin tele</li></ul>
+ <a class="cta" id="pjb" href="${d.u||'#pj'}">Ver nuestro 2027 completo · 2,99 €</a><small>PDF de 11 páginas, para leer en el móvil.<br>Pago único. Solo entretenimiento.</small>`
+ $('l').after(s)
+ $('pjb').onclick=e=>{hit('pareja');if(!d.u){e.preventDefault();alert('Vista previa: el informe todavía no está a la venta.')}}
+ if(!pareja.visto)new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)&&!pareja.visto){pareja.visto=1;o.disconnect();hit('precio')}},{threshold:.6}).observe($('pjb'))
+}
 let par,empezado
 function resultado(a,b){
  const same=a===b,t=same?D.M:Math.abs(a-b)===6?D.O:D.P[[a%4,b%4].sort().map(e=>'FTAG'[e]).join('')]
@@ -96,7 +117,7 @@ function pinta(a,b){
  $('et').textContent=x.etiqueta;$('une').textContent=x.une;$('choca').textContent=x.choca;$('cons').textContent=x.consejo;$('ok').textContent=''
  $('l').replaceChildren(...x.signos.map(s=>{const p=document.createElement('p'),n=document.createElement('b');n.textContent=s.nombre+': ';p.append(n,s.frase);return p}))
  $('links').replaceChildren(...x.signos.map(s=>{const l=document.createElement('a');l.className='cta';l.textContent=mes+' de '+s.nombre+' →';l.href='horoscopo.html?signo='+s.slug+'&src='+(origen||'compat');l.onclick=()=>hit('horoscopo');return l}))
- $('r').hidden=false}
+ $('r').hidden=false;pareja(a,b)}
 $('form').onchange=()=>{if(!empezado){empezado=1;hit('start')}$('r').hidden=true}
 $('form').onsubmit=e=>{e.preventDefault();pinta(+$('a').value,+$('b').value);hit('finish');$('et').focus({preventScroll:true});$('r').scrollIntoView({behavior:'smooth'})}
 $('sh').onclick=async()=>{hit('share')
