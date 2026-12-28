@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Retos y tests gratis desde el móvil: memoria, lógica, atención y horóscopo. Sin registro."><meta property="og:type" content="website"><meta property="og:title" content="QuizTally · Retos y tests gratis"><meta property="og:description" content="Retos y tests gratis desde el móvil: memoria, lógica, atención y horóscopo. Sin registro."><meta property="og:url" content="https://tallystudio.github.io/quiztally/"><meta property="og:image" content="https://tallystudio.github.io/quiztally/og-reto.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='170 137 720 720'><circle cx='530' cy='497' r='359' fill='%23deff59'/><circle cx='530' cy='497' r='216' fill='%23100d26'/><rect x='396' y='398' width='94' height='188' rx='47' fill='white'/><rect x='563' y='398' width='94' height='188' rx='47' fill='white'/></svg>"><title>Tests y retos gratis de lógica, memoria y horóscopo · QuizTally</title><link rel="canonical" href="https://tallystudio.github.io/quiztally/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Tests y retos gratis de lógica, memoria y horóscopo · QuizTally", "description": "Retos y tests gratis desde el móvil: memoria, lógica, atención y horóscopo. Sin registro.", "url": "https://tallystudio.github.io/quiztally/", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "Tally Studio"}}</script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Retos y tests gratis desde el móvil: memoria, lógica, atención y horóscopo. Sin registro."><meta property="og:type" content="website"><meta property="og:title" content="QuizTally · Retos y tests gratis"><meta property="og:description" content="Retos y tests gratis desde el móvil: memoria, lógica, atención y horóscopo. Sin registro."><meta property="og:url" content="https://tallystudio.github.io/quiztally/"><meta property="og:image" content="https://tallystudio.github.io/quiztally/og-reto.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='170 137 720 720'><circle cx='530' cy='497' r='359' fill='%23deff59'/><circle cx='530' cy='497' r='216' fill='%23100d26'/><rect x='396' y='398' width='94' height='188' rx='47' fill='white'/><rect x='563' y='398' width='94' height='188' rx='47' fill='white'/></svg>"><title>Horóscopo 2027 gratis, parejas de signos y retos · QuizTally</title><link rel="canonical" href="https://tallystudio.github.io/quiztally/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Horóscopo 2027 gratis, parejas de signos y retos · QuizTally", "description": "Lee gratis el horóscopo de tu signo, mira qué tal os lleváis y ponte a prueba con retos de un minuto. Sin registro.", "url": "https://tallystudio.github.io/quiztally/", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "Tally Studio"}}</script>
 <style>
 #stage .qt{max-width:760px;margin:auto;color:#201938;overflow-wrap:anywhere}
 .qt .cover{background:#281653;color:white;position:relative;padding:clamp(20px,5vw,44px);border-radius:24px;overflow:hidden}
@@ -317,7 +317,7 @@ let logo=h.querySelector('#logo,#home');if(logo){logo.querySelector('img')?.remo
 logo.classList.add('logo');if(page==='juegos')logo.addEventListener('click',e=>{e.stopImmediatePropagation();go('./')},true)
 const nav=document.createElement('nav');h.append(nav)
 const en=()=>document.documentElement.lang==='en'
-const draw=()=>{nav.innerHTML=[['./#tests','Tests','index'],['juegos.html',en()?'Games':'Juegos','juegos'],['horoscopo.html',en()?'Horoscope':'Horóscopo','horoscopo']].map(([u,n,p])=>'<a href="'+u+'"'+(p===page||p==='horoscopo'&&page==='compatibilidad'?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
+const draw=()=>{nav.innerHTML=(en()?[['./#tests','Tests','index'],['juegos.html','Games','juegos'],['horoscopo.html','Horoscope','horoscopo']]:[['horoscopo.html','Horóscopo','horoscopo'],['compatibilidad.html','Parejas','compatibilidad'],['./#tests','Tests','tests'],['juegos.html','Juegos','juegos']]).map(([u,n,p])=>'<a href="'+u+'"'+(p===page?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
 draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 // La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
 const P=new URLSearchParams(location.search)
@@ -430,6 +430,51 @@ function home(){
  on('memory',memory)
  w2Tests.forEach(([k])=>on('card-'+k,()=>{const n=['love','money','future'].indexOf(k);topicIndex=Math.max(0,n);start(n<0?k:'astro')}))
  track('view','catalog')
+}
+</script>
+<!-- Portada con el horóscopo y las parejas arriba y los retos debajo. Reordena home() de web2_portada.html, solo en español. La mete publicar_web.py (SIGNOS). -->
+<style>
+.p2 .s12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.p2 .s12 a{display:grid;justify-items:center;gap:4px;padding:clamp(13px,1.6vw,22px) 2px;border-radius:16px;background:#100d26;color:#fff;font:700 clamp(15px,1.3vw,17px)/1.2 system-ui;text-decoration:none}
+.p2 .s12 a:hover{background:#deff59;color:#100d26}.p2 .s12 span{font:400 34px/1.1 'Segoe UI Symbol','Noto Sans Symbols2',system-ui;color:#deff59}.p2 .s12 a:hover span{color:#100d26}
+.p2 .duo{background:#ff7eb0;color:#100d26;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;align-items:start}
+.p2 .elige{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.p2 .elige label{font:700 16px/1.3 system-ui}.p2 .elige select{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 12px;border:0;border-radius:14px;background:#fff;color:#100d26;color-scheme:light;font:700 17px/1.2 system-ui}
+.p2 .elige button{grid-column:1/-1;min-height:56px;border:0;border-radius:16px;background:#100d26;color:#fff;font:800 18px/1.2 system-ui;cursor:pointer}
+.p2 .duo h3{margin:0;font:900 23px/1.15 system-ui;letter-spacing:-.03em}
+.p2 .seis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.p2 .seis a{display:grid;gap:3px;align-content:center;min-height:72px;padding:10px 14px;border-radius:16px;background:#ffffff73;color:#100d26;font:700 15px/1.25 system-ui;text-decoration:none}.p2 .seis a:hover{background:#fff}
+.p2 .seis span{font:400 24px/1 'Segoe UI Symbol','Noto Sans Symbols2',system-ui}
+.p2.sg .anio{background:#deff59}
+.p2 .reto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:18px 48px;align-items:center;background:#673df6}
+@media(max-width:860px){
+.p2 .s12{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p2 .duo,.p2 .reto{grid-template-columns:minmax(0,1fr)}
+.p2.sg .libro{height:310px}}
+</style>
+<script>
+const homeRetos=home
+home=function(){
+ homeRetos()
+ const p=document.querySelector('.p2');if(lang||!p)return
+ const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],y=new Date().getFullYear(),m=y<2027?0:y>2027?11:new Date().getMonth()
+ const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),gl=i=>String.fromCodePoint(0x2648+i)+'\uFE0E'
+ const parejas=[[1, 2], [1, 11], [2, 7], [3, 7], [4, 8], [5, 9]] // las que tienen informe a la venta
+ const ops='<option value="">Elige</option>'+w2Signos.map(s=>'<option value="'+slug(s)+'">'+s+'</option>').join('')
+ const nodo=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+ p.classList.add('sg')
+ p.querySelector('.pareja').remove();p.querySelector('.signos').remove()
+ const hero=p.querySelector('.hero2'),caja=$('caja'),anio=p.querySelector('.anio')
+ hero.querySelector('h1').textContent='¿Qué te trae 2027?'
+ hero.querySelector('p').textContent='Toca tu signo y lee gratis '+(m<9?'tu '+M[m]+' y tu '+M[m+3]:'tu '+M[m])+'.'
+ caja.replaceWith(nodo('<div class="s12">'+w2Signos.map((s,i)=>'<a href="horoscopo.html?signo='+slug(s)+'"><span aria-hidden="true">'+gl(i)+'</span>'+s+'</a>').join('')+'</div>'))
+ const duo=nodo('<section class="banda duo" id="parejas"><div><h2>¿Qué tal os lleváis?</h2><p>Elige dos signos y mira qué os une y dónde chocáis. Gratis.</p><form class="elige"><label>Tu signo<select required>'+ops+'</select></label><label>El otro signo<select required>'+ops+'</select></label><button>Ver qué tal</button></form></div>'+
+  '<div><h3>¿Sois una de estas parejas?</h3><p>Lee gratis vuestro 2027 en corto. El informe completo cuesta 2,99 €, un solo pago.</p><div class="seis">'+parejas.map(([a,b])=>'<a href="compatibilidad.html?a='+slug(w2Signos[a])+'&b='+slug(w2Signos[b])+'"><span aria-hidden="true">'+gl(a)+' '+gl(b)+'</span>'+w2Signos[a]+' y '+w2Signos[b]+'</a>').join('')+'</div></div></section>')
+ hero.after(duo,anio)
+ // un enlace de verdad, para que la campaña viaje igual que en el resto de la web
+ duo.querySelector('form').onsubmit=e=>{e.preventDefault();const[a,b]=e.target.querySelectorAll('select'),l=document.createElement('a');l.href='compatibilidad.html?a='+a.value+'&b='+b.value;p.append(l);l.click();l.remove()}
+ const reto=nodo('<section class="banda reto"><div><h2>3 preguntas. ¿Las aciertas todas?</h2><p>Gratis y sin registrarte.</p></div></section>')
+ reto.append(caja);anio.after(reto)
 }
 </script>
 <script>
