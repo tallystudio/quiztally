@@ -322,7 +322,7 @@ draw();new MutationObserver(draw).observe(document.documentElement,{attributes:t
 // La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
 const P=new URLSearchParams(location.search)
 function go(u){const x=new URL(u,location.href);for(const k of['utm_content','src'])if(P.get(k)&&!x.searchParams.has(k))x.searchParams.set(k,P.get(k));if(en()&&!x.searchParams.has('lang'))x.searchParams.set('lang','en');location.href=x}
-addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|compatibilidad|index)/.test(a.getAttribute('href')))return
+addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|compatibilidad|carta|index)/.test(a.getAttribute('href')))return
  e.preventDefault();const u=a.getAttribute('href')
  if(page==='index'&&u==='./#tests'){if(!document.getElementById('tests'))home();document.getElementById('tests').scrollIntoView();return}
  go(u)})
@@ -603,6 +603,7 @@ home=function(){
  if(!y&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const z=setInterval(()=>{if(!c.isConnected)return clearInterval(z);k=(k+1)%12;pon()},2600)}
  if(y)h.querySelector('#vmio').onclick=()=>track('checkout','s27-'+y.slug+'-portada')
  const den=nodo('<section class="banda dentro vt"><h2>Así es por dentro</h2><p>Páginas reales del informe de Leo. El tuyo habla solo de tu signo. También lees gratis tu '+M[mm]+'.</p>'+vtHojas(H.h)+'</section>');h.after(den)
+ den.after(nodo('<section class="banda vt" style="background:#cdb0ff"><h2 style="color:#100d26">¿Sabes tu Luna y tu ascendente?</h2><p style="color:#100d26;margin:8px 0 14px">Con tu fecha, tu hora y tu ciudad. Gratis, y tus datos no salen de aquí.</p><a class="btn" style="max-width:460px" href="carta-astral.html">Ver mi carta gratis</a></section>'))
  // primero las parejas con informe, después elegir dos signos gratis
  const[elige,seis]=duo.children;duo.prepend(seis);seis.querySelector('h3').textContent='¿Sois una de estas parejas?';seis.querySelector('p').innerHTML='Vuestro 2027 juntos: vuestros mejores meses, las tres discusiones de siempre y cómo pararlas. <b>2,99&nbsp;€, un solo pago.</b>'
  p.querySelector('.anio')?.remove()

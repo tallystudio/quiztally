@@ -57,7 +57,7 @@ draw();new MutationObserver(draw).observe(document.documentElement,{attributes:t
 // La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
 const P=new URLSearchParams(location.search)
 function go(u){const x=new URL(u,location.href);for(const k of['utm_content','src'])if(P.get(k)&&!x.searchParams.has(k))x.searchParams.set(k,P.get(k));if(en()&&!x.searchParams.has('lang'))x.searchParams.set('lang','en');location.href=x}
-addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|compatibilidad|index)/.test(a.getAttribute('href')))return
+addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target||!/^(\.\/|\?|juegos|horoscopo|compatibilidad|carta|index)/.test(a.getAttribute('href')))return
  e.preventDefault();const u=a.getAttribute('href')
  if(page==='index'&&u==='./#tests'){if(!document.getElementById('tests'))home();document.getElementById('tests').scrollIntoView();return}
  go(u)})
@@ -249,9 +249,10 @@ function pinta(i){const d=U[i];B.classList.toggle('solo',!!d);B.classList.remove
   +boton('Quiero mi 2027','medio')+'<p class="mini">Pagas con tarjeta en Payhip y lo descargas al momento.</p>'
   +'<details><summary>¿Cómo me llega?</summary><p>Al pagar se abre la descarga del PDF. También recibes el enlace por correo. Se lee bien en el móvil.</p></details>'
   +'<details><summary>¿Es una suscripción?</summary><p>No. Pagas 2,99 € una vez y el PDF es tuyo.</p></details>'
-  +'<details><summary>¿Es una carta astral?</summary><p>No. Es el año de tu signo solar, con las fechas reales del cielo de 2027. No hace falta tu hora de nacimiento. Es entretenimiento: no predice el futuro.</p></details>'
+  +'<details><summary>¿Es una carta astral?</summary><p>No. Es el año de tu signo solar, con las fechas reales del cielo de 2027. No hace falta tu hora de nacimiento. Si quieres tu Luna y tu ascendente, <a href="carta-astral.html">míralos gratis aquí</a>. Es entretenimiento: no predice el futuro.</p></details>'
   +'<details><summary>¿Y si algo falla?</summary><p>Escríbenos con tu número de pedido desde <a href="https://payhip.com/PanelTally/contact">Contacto</a>. Lo revisamos y te lo reenviamos o te devolvemos el dinero, según el caso.</p></details></section>'
   +'<section class="osc gratis"><h2 id="gratis">Gratis: '+(m<9?'tu '+M[m]+' y tu '+M[m+3]:'tu '+M[m])+'</h2>'+gratis.map(mes).join('')+'<h3>'+d.eres[0]+'</h3><p>'+d.eres[1]+'</p></section>'
+  +'<section class="lila"><h2>¿Y tu Luna y tu ascendente?</h2><p>Con tu fecha, tu hora y tu ciudad. Gratis, y tus datos no salen de aquí.</p><a class="btn" style="margin-top:16px" href="carta-astral.html">Ver mi carta gratis</a></section>'
   +'<section class="pares"><h2>¿Con quién encaja '+d.nombre+'?</h2><p>Elige otro signo y mira qué os une y dónde chocáis. Gratis.</p><a class="btn" href="compatibilidad.html?a='+d.slug+'">Ver con quién</a></section>'
  u.querySelector('.cam').onclick=()=>{B.classList.add('otros');scrollTo(0,0)}
  u.querySelectorAll('a[href="#gratis"]').forEach(a=>a.onclick=e=>{e.preventDefault();cuenta('gratis/s27-'+d.slug+'/');document.getElementById('gratis').scrollIntoView({behavior:'smooth'})})
