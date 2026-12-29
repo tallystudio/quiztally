@@ -52,7 +52,7 @@ let logo=h.querySelector('#logo,#home');if(logo){logo.querySelector('img')?.remo
 logo.classList.add('logo');if(page==='juegos')logo.addEventListener('click',e=>{e.stopImmediatePropagation();go('./')},true)
 const nav=document.createElement('nav');h.append(nav)
 const en=()=>document.documentElement.lang==='en'
-const draw=()=>{nav.innerHTML=(en()?[['./#tests','Tests','index'],['juegos.html','Games','juegos'],['horoscopo.html','Horoscope','horoscopo']]:[['horoscopo.html','Horóscopo','horoscopo'],['compatibilidad.html','Parejas','compatibilidad'],['./#tests','Tests','tests'],['juegos.html','Juegos','juegos']]).map(([u,n,p])=>'<a href="'+u+'"'+(p===page?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
+const draw=()=>{nav.innerHTML=(en()?[['./#tests','Tests','index'],['juegos.html','Games','juegos'],['horoscopo.html','Horoscope','horoscopo']]:[['horoscopo.html','Tu 2027','horoscopo'],['compatibilidad.html','Parejas','compatibilidad'],['./#tests','Tests','tests'],['juegos.html','Juegos','juegos']]).map(([u,n,p])=>'<a href="'+u+'"'+(p===page?' class="on" aria-current="page"':'')+'>'+n+'</a>').join('')}
 draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 // La campaña y el idioma viajan con quien navega dentro de la web, para saber de qué vídeo vino cada compra.
 const P=new URLSearchParams(location.search)
@@ -72,7 +72,87 @@ if(page==='index'&&location.hash==='#tests')document.getElementById('tests')?.sc
 #pj ul{margin:8px 0 0;padding-left:22px}#pj li{margin-bottom:6px}
 #r #pj .cta{background:#deff59;color:#100d26;font-weight:800;font-size:20px}
 #pj small{display:block;text-align:center;font-size:16px;line-height:1.4;color:#d5d1ef;margin-top:10px}
-</style><main>
+</style><style>
+#vt{margin:14px 0 6px;display:grid;gap:10px}#vt a{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:10px 14px 10px 8px;border-radius:18px;color:#100d26;text-decoration:none;font:600 16px/1.3 system-ui}#vt b{display:block;font:900 21px/1.12 system-ui;letter-spacing:-.02em}#vt canvas{width:92px;height:92px}
+#vt a.dos{grid-template-columns:1fr;padding:16px;background:#deff59;text-align:center}#vt u{text-decoration:none;display:inline-block;margin-top:6px;padding:8px 12px;border-radius:11px;background:#100d26;color:#fff;font-weight:800}
+#venden{margin:0 0 34px}#venden h2{font:900 26px/1.1 system-ui;letter-spacing:-.03em;color:#fff;margin:0 0 6px}#venden div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#venden a{display:grid;gap:4px;padding:14px;border-radius:16px;background:#ff7eb0;color:#100d26;font:800 16px/1.2 system-ui;text-decoration:none}#venden span{font:400 26px/1 'Segoe UI Symbol','Noto Sans Symbols2',system-ui}
+</style><script>// Personajes de los 12 signos para la web, animados en canvas. Dibujo base sacado de Curiosidades/motor.html y signos.js; los cuatro de los vídeos (Tauro, Cáncer, Virgo, Capricornio) son los mismos.
+window.QTsigno=(()=>{let x,t=0,boil=0;const noche=false,PIEL='#ffe0c7',LIMA='#deff59',ROSA='#ff7eb0',VIO='#673df6';
+const INK='#22222a',RED='#e0382c',AZ='#2458b8',VE='#2f9e5b',AM='#ffd23f',BL='#fffdf6',PI=Math.PI,S=Math.sin,C=Math.cos;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const rnd=n=>{const s=S(n*127.1+boil*311.7)*43758.5453;return s-Math.floor(s)-.5},fijo=n=>{const s=S(n*91.7)*4375.5;return s-Math.floor(s)},tinta=()=>noche?'#f4efe0':INK;
+const en=(X,Y,k,f,r=0,ky)=>{x.save();x.translate(X,Y);x.rotate(r);x.scale(k,ky??k);f();x.restore()};
+function L(p,w=8,col,cerrar,fill){col=col||tinta();x.beginPath();const q=[];for(let i=0;i<p.length-(cerrar?0:1);i++){const a=p[i],b=p[(i+1)%p.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/90));for(let k=0;k<n;k++)q.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}if(!cerrar)q.push(p[p.length-1]);
+q.forEach((a,i)=>{const X=a[0]+rnd(a[0]*.07+i)*4,Y=a[1]+rnd(a[1]*.09+i+50)*4;i?x.lineTo(X,Y):x.moveTo(X,Y)});if(cerrar)x.closePath();if(fill){x.fillStyle=fill;x.fill()}x.strokeStyle=col;x.lineWidth=w;x.lineJoin=x.lineCap='round';if(w)x.stroke()}
+const O=(cx,cy,r,w,col,fill,ry)=>{const p=[];for(let i=0;i<26;i++){const a=i/26*2*PI;p.push([cx+C(a)*r,cy+S(a)*(ry||r)])}L(p,w,col,true,fill)},R=(X,Y,w,h,fill,lw=8,col)=>L([[X,Y],[X+w,Y],[X+w,Y+h],[X,Y+h]],lw,col,true,fill),punto=(X,Y,r,col)=>{x.fillStyle=col||tinta();x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
+function ella(X,Y,k,o={}){const PELO=o.pelo||'#6b3f2a';en(X,Y,k,()=>{x.rotate(o.inc||0);const p=o.p,an=p!=null,bo=o.sen?S(t*3)*1.5:an?-Math.abs(S(p))*9:S(t*3)*2.5,ho=[0,-206+bo],v=an?S(p)*7:S(t*2)*3,co=o.col||'#2fae7a';
+O(0,-288+bo,70,8,null,PELO,66);L([[-66,-300+bo],[-76,-226+bo],[-60-v,-176+bo],[60-v,-176+bo],[76,-226+bo],[66,-300+bo]],8,null,true,PELO);
+if(o.sen){for(const s of[-1,1])L([[s*22,-92],[s*28+30,-84],[s*28+34,-6],[s*28+58,-4]],13)}else for(const s of[-1,1]){const f=an?S(p)*s:0,q=an?[f*56,-Math.max(0,C(p)*s)*26]:[s*22,0];L([[s*12,-76+bo],[an?f*30+8:s*18,-42],q,[q[0]+20,q[1]]],13)}
+const br=(s,m)=>{const q=m||(an?[-S(p)*s*54,80]:[s*56,84]);L([[s*22,ho[1]+8],[s*22+(q[0]-s*22)*.5+s*10,ho[1]+q[1]*.55+6],[q[0],ho[1]+q[1]]],12)};
+br(-1,o.a&&o.a[0]);L([[-26,ho[1]-6],[26,ho[1]-6],[36,-140+bo],[66+v,-50+bo],[-66+v,-50+bo],[-36,-140+bo]],8,null,true,co);L([[-37,-140+bo],[37,-140+bo]],9,AM);br(1,o.a&&o.a[1]);
+const hy=-280+bo,m=o.m||[0,0];O(0,hy,54,8,null,PIEL);L([[-55,hy+4],[-54,hy-38],[-20,hy-62],[30,hy-60],[55,hy-34],[55,hy+2],[40,hy-24],[14,hy-46],[-30,hy-34]],7,null,true,PELO);O(8,hy-82,30,8,null,PELO,26);
+if(o.ca)en(-46,hy-52,1,()=>{L([[0,18],[-26,-4],[-20,-26],[0,-32],[20,-26],[26,-4]],5,null,true,'#ffd0de');for(const a of[-9,0,9])L([[0,14],[a,-22]],3,'#d9668e')},-.5);if(!o.sin)for(let i=0;i<4;i++)O(-44+i*9,hy-50-i*13,9,4,null,AM,12);                    // espiga, el atributo de Virgo
+const par=o.dor||(t+.4)%2.9<.1;for(const s of[-1,1]){const X=s*21+m[0],Y=hy+4+m[1];if(par)L([[X-10,Y-2],[X,Y+5],[X+10,Y-2]],5,INK);else{punto(X,Y,o.oj||7.5,INK);punto(X+2.5,Y-3,2.4,BL);L([[X+s*7,Y-5],[X+s*14,Y-8]],4,INK)}L([[s*12+m[0],hy-25+(o.tr||0)*-4+m[1]*.6],[s*23+m[0],hy-28+m[1]*.6],[s*34+m[0],hy-21+(o.tr||0)*4+m[1]*.6]],4.5,PELO);x.globalAlpha=.55;punto(s*35+m[0]*.5,hy+20,9,'#ff8f8f');x.globalAlpha=1}
+const by=hy+27+m[1]*.5,bx=m[0];if(o.b=='o')O(bx,by,9,5,null,'#7c1f18',11);else if(o.b=='D')L([[bx-18,by-6],[bx+18,by-6],[bx+10,by+11],[bx-10,by+11]],5,INK,true,RED);else if(o.b=='n')L([[bx-11,by+2],[bx,by-1],[bx+11,by+2]],5,INK);else L([[bx-15,by-4],[bx,by+5],[bx+15,by-4]],5,INK)})}
+function gato(X,Y,k,o={}){en(X,Y,k,()=>{const c='#f3a34a',p=o.p;if(o.dor){O(0,-36,74,8,null,c,38);L([[60,-20],[20,-4],[-40,-8]],16,'#d9812b')}else{L([[62,-62],[96,-100+S(t*5)*14],[88,-146+S(t*5+1)*12]],17,'#d9812b');for(const q of[-44,-22,28,50])L([[q,-44],[q+(p!=null?S(p+q)*18:0),0]],13,'#d9812b');O(4,-66,68,8,null,c,36)}
+const hx=-66,hy=(o.dor?-52:-104)+S(t*3)*2;for(const s of[-1,1])L([[hx+s*36,hy-14],[hx+s*34,hy-54],[hx+s*8,hy-34]],7,null,true,c);O(hx,hy,42,8,null,c,36);for(const s of[-1,1]){o.dor||(t+1.2)%3.1<.1?L([[hx+s*16-7,hy-2],[hx+s*16,hy+4],[hx+s*16+7,hy-2]],4,INK):punto(hx+s*16,hy-3,6,INK);L([[hx+s*24,hy+10],[hx+s*56,hy+6+s*2]],3,INK)}punto(hx,hy+8,5,'#d8607c')},0,o.gi?k*1:k)}
+function el(X,Y,k,o={}){en(X,Y,k,()=>{x.rotate(o.inc||0);const p=o.p,an=p!=null,bo=o.sen?S(t*3)*1.5:an?-Math.abs(S(p))*8:S(t*3)*2.5,hy0=-212+bo,co=o.col||'#e8743b',PI1='#f0bf94',PE=o.pe||'#3d2a22';
+if(o.sen){for(const s of[-1,1])L([[s*22,-96],[s*30+34,-88],[s*30+38,-8],[s*30+64,-5]],22,'#33507d')}else for(const s of[-1,1]){const f=an?S(p)*s:0,q=an?[f*56,-Math.max(0,C(p)*s)*26]:[s*24,0];L([[s*16,-96+bo],[an?f*30+8:s*22,-48],[q[0],q[1]-6]],24,INK);L([[s*16,-96+bo],[an?f*30+8:s*22,-48],[q[0],q[1]-6]],13,'#4a72ad');L([[q[0]-4,q[1]],[q[0]+24,q[1]+1]],15,INK)}
+const br=(s,m)=>{const q=m||(an?[-S(p)*s*56,84]:[s*66,92]),c=[s*36+(q[0]-s*36)*.5+s*12,hy0+q[1]*.55+8];L([[s*36,hy0+14],c,[q[0],hy0+q[1]]],24,INK);L([[s*36,hy0+14],c],12,co);L([c,[q[0],hy0+q[1]]],12,PI1)};
+br(-1,o.a&&o.a[0]);L([[-46,hy0-2],[46,hy0-2],[56,-150+bo],[48,-82+bo],[-48,-82+bo],[-56,-150+bo]],8,null,true,co);L([[-28,hy0],[-28,-150+bo]],9,'#4a72ad');L([[28,hy0],[28,-150+bo]],9,'#4a72ad');L([[-34,-152+bo],[34,-152+bo],[46,-82+bo],[-46,-82+bo]],7,null,true,'#4a72ad');br(1,o.a&&o.a[1]);
+const hy=-282+bo,m=o.m||[0,0];O(0,hy,58,8,null,PI1,56);L([[-57,hy+2],[-40,hy+16],[-22+m[0]*.4,hy+14],[m[0]*.6,hy+10],[22+m[0]*.4,hy+14],[40,hy+16],[57,hy+2],[52,hy+36],[24,hy+62],[-24,hy+62],[-52,hy+36]],7,null,true,PE);
+for(const[a,b,r]of[[-46,-34,22],[-22,-52,25],[8,-56,26],[36,-42,24],[54,-18,16],[-56,-14,16]])O(a,hy+b,r,0,null,PE);if(!o.sin)for(const s of[-1,1])L([[s*28,hy-66],[s*50,hy-70],[s*56,hy-98],[s*66,hy-66],[s*46,hy-48]],6,null,true,'#f4e3b8');
+if(o.go){L([[-60,hy-22],[-54,hy-62],[-20,hy-88],[20,hy-88],[54,hy-62],[60,hy-22]],8,null,true,o.go);L([[-62,hy-24],[62,hy-24]],17);L([[-60,hy-24],[60,hy-24]],8,BL);O(0,hy-96,17,7,null,BL)}if(o.co)for(let i=0;i<5;i++){const a=PI+.35+i*.62;en(C(a)*58,hy-14+S(a)*58,o.co*.32,()=>{for(let j=0;j<6;j++){const w=j/6*2*PI;O(C(w)*28,S(w)*28,19,9,null,[ROSA,'#fffdf6',LIMA,'#cdb0ff',ROSA][i])}O(0,0,16,9,null,AM)})}
+const par=o.dor||(t+.9)%3.1<.1;for(const s of[-1,1]){const A=s*21+m[0],B=hy-4+m[1];if(par)L([[A-10,B-2],[A,B+5],[A+10,B-2]],5,INK);else{punto(A,B,o.oj||7.5,INK);punto(A+2.5,B-3,2.4,BL)}L([[s*11+m[0],hy-26-(o.tr||0)*5+m[1]*.6],[s*34+m[0],hy-26+(o.tr||0)*5+m[1]*.6]],7,PE);x.globalAlpha=.5;punto(s*41+m[0]*.4,hy+8,9,'#ff7f6e');x.globalAlpha=1}
+const by=hy+32+m[1]*.5,bx=m[0];if(o.b=='o')O(bx,by,9,4,PI1,'#7c1f18',11);else if(o.b=='D')L([[bx-19,by-6],[bx+19,by-6],[bx+11,by+12],[bx-11,by+12]],4,PI1,true,RED);else if(o.b=='n')L([[bx-13,by+3],[bx,by-1],[bx+13,by+3]],6,PI1);else L([[bx-16,by-4],[bx,by+5],[bx+16,by-4]],6,PI1)})}
+function ternero(X,Y,k,o={}){en(X,Y,k,()=>{x.scale(o.gi||1,1);const c='#a8623a',p=o.p;L([[74,-92],[104,-70+S(t*5)*8],[100,-34+S(t*5+1)*10]],8,'#7d4526');O(101,-28+S(t*5+1)*10,10,5,null,'#5a3019',14);if(!o.dor)for(const q of[-46,-22,34,58])L([[q,-46],[q+(p!=null?S(p+q)*18:0),-2]],17,'#7d4526');O(6,o.dor?-44:-78,76,8,null,c,44);O(26,o.dor?-58:-92,24,0,null,'#fff3e0',17);
+const hx=-74,hy=(o.dor?-62:-124)+S(t*3)*2.5;for(const s of[-1,1]){O(hx+s*56,hy-16+S(t*4+s)*3,24,6,null,c,12);L([[hx+s*22,hy-34],[hx+s*30,hy-60]],10,'#f4e3b8')}O(hx,hy,44,8,null,c,46);O(hx,hy+4,17,0,null,'#fff3e0',38);O(hx,hy+30,32,7,null,'#ffc0b0',20);for(const s of[-1,1]){punto(hx+s*11,hy+28,4,INK);o.dor||(t+2)%2.8<.1?L([[hx+s*23-7,hy-6],[hx+s*23,hy],[hx+s*23+7,hy-6]],5,INK):(punto(hx+s*23,hy-6,7,INK),punto(hx+s*23+2,hy-9,2.2,BL))}})}
+function cangrejo(X,Y,k,o={}){en(X,Y,k,()=>{const c='#f0533f',b=o.p!=null?Math.abs(S(o.p))*-6:S(t*3)*2;for(const s of[-1,1]){for(let i=0;i<3;i++)L([[s*(34+i*14),-34+b],[s*(62+i*18),-38+b],[s*(70+i*20)+(o.p!=null?S(o.p+i*2)*9:0),-2]],8,'#c23a2b');const h=o.ar?-128+S(t*9+s)*8:-86+S(t*3+s)*5;L([[s*58,-56+b],[s*98,-64+b],[s*104,h+26]],11,'#c23a2b');O(s*106,h,28,7,null,c,25);L([[s*106,h-26],[s*106,h-2]],8,noche?'#f4efe0':INK)}
+O(0,-52+b,72,8,null,c,44);for(const s of[-1,1]){L([[s*22,-88+b],[s*24,-112+b]],8,'#c23a2b');O(s*24,-122+b,17,6,null,BL);(t+1.4)%2.7<.1?L([[s*24-9,-122+b],[s*24+9,-122+b]],5,INK):punto(s*24-3,-120+b,7,INK);punto(s*44,-48+b,9,'#ff9d8a')}L([[-16,-50+b],[0,-38+b],[16,-50+b]],6,INK)})}
+function cabra(X,Y,k,o={}){en(X,Y,k,()=>{x.scale(o.gi||1,1);const c='#fdf3e3',p=o.p;L([[72,-96],[94,-122+S(t*8)*7]],14,c);L([[70,-100],[96,-126+S(t*8)*7]],6);for(const q of[-44,-22,34,54]){const f=p!=null?S(p+q)*20:0;L([[q,-50],[q+f,-4]],19);L([[q,-50],[q+f,-8]],9,c)}O(6,-84,74,8,null,c,42);
+const hx=-76,hy=-142+S(t*3)*2.5;for(const s of[-1,1]){L([[hx+s*14,hy-36],[hx+s*24+10,hy-78],[hx+s*30+44,hy-84]],15);L([[hx+s*14,hy-36],[hx+s*24+10,hy-78],[hx+s*30+44,hy-84]],7,'#c9a26b');O(hx+s*50,hy-12+S(t*4+s)*3,22,6,null,c,11)}L([[hx-12,hy+34],[hx-2,hy+72],[hx+12,hy+34]],6,null,true,'#e6d5b8');O(hx,hy,38,8,null,c,46);O(hx,hy+26,21,0,null,'#ffd2c4',15);for(const s of[-1,1]){punto(hx+s*7,hy+22,3.5,INK);(t+.6)%2.9<.1?L([[hx+s*17-7,hy-8],[hx+s*17+7,hy-8]],5,INK):punto(hx+s*17,hy-8,7,INK)}L([[hx-9,hy+33],[hx,hy+38],[hx+9,hy+33]],4,INK)})}
+const osc=()=>S(t*3)*2.5,hola=()=>[[-60,70],[74,-24+S(t*5)*14]],arriba=()=>[[-78,-66+S(t*4)*8],[78,-66-S(t*4)*8]];
+const estrella=(X,Y,r,c='#ffd23f')=>{const p=[];for(let i=0;i<10;i++){const a=i/10*2*PI-PI/2,q=i%2?r*.45:r;p.push([X+C(a)*q,Y+S(a)*q])}L(p,6,null,true,c)};
+const llama=(X,Y,k)=>en(X,Y,k,()=>{const f=S(t*9)*8;L([[0,0],[-46,-30],[-40,-84],[-14,-64],[-4,-138+f],[30,-88],[44,-104],[50,-36]],8,null,true,'#ff7a2f');L([[0,-8],[-22,-32],[-4,-76+f],[22,-34]],0,null,true,'#ffd23f');for(const s of[-1,1])punto(s*14+2,-34,5,INK);L([[-8,-20],[2,-14],[12,-20]],5,INK)});
+const cuerno=s=>{L([[s*44,-54],[s*78,-78],[s*104,-48],[s*96,-10],[s*68,-4],[s*62,-30],[s*80,-40]],20,INK);L([[s*44,-54],[s*78,-78],[s*104,-48],[s*96,-10],[s*68,-4],[s*62,-30],[s*80,-40]],10,'#f4e3b8')};
+const pez=(X,Y,k,c,gi)=>en(X,Y,k,()=>{x.scale(gi,1);L([[40,0],[78,-30+S(t*8)*8],[78,30+S(t*8)*8]],7,null,true,c);O(0,0,50,7,null,c,32);punto(-22,-6,6,INK);L([[-40,10],[-30,14],[-22,10]],4,INK);L([[6,-10],[14,0],[6,10]],5,INK)},S(t*2+X)*.12);
+const alacran=(X,Y,k)=>en(X,Y,k,()=>{const c='#8d3fd1',w=S(t*2.4)*10;L([[46,-34],[92,-52],[108,-104],[84,-146],[44,-150+w]],26,INK);L([[46,-34],[92,-52],[108,-104],[84,-146],[44,-150+w]],14,c);L([[50,-166+w],[14,-138+w],[46,-134+w]],6,null,true,RED);for(const s of[-1,1]){for(let i=0;i<3;i++)L([[s*20+i*14,-24],[s*34+i*20,-2]],8);L([[-46,-40],[-84,-52+s*20],[-108,-50+s*26+S(t*4+s)*4]],10)}O(0,-38,60,8,null,c,32);for(const s of[-1,1]){O(-30+s*14,-62,12,5,null,BL);punto(-32+s*14,-61,5,INK)}L([[-40,-32],[-30,-26],[-20,-32]],5,INK)});
+const cara=(k,f)=>{const X=k[0],Y=k[1],z=k[2];en(X,Y+(-280+osc())*z,z,f)};
+const Y0=606,A=[250,Y0,1.36],E=[
+// Aries
+()=>{el(...A,{sin:1,pe:'#a83c24',col:'#e0382c',b:'D',m:[4,-2],oj:9,a:hola()});cara(A,()=>{for(const s of[-1,1])cuerno(s)});llama(510,Y0,1.35)},
+// Tauro
+()=>{el(...A,{b:'D',m:[4,-2],oj:9,a:hola()});ternero(500,Y0,1.1)},
+// Géminis
+()=>{ella(190,Y0,1.28,{sin:1,pelo:'#c9772b',col:'#ffb52e',b:'D',m:[7,-2],oj:9,a:[[-74,-26+S(t*5)*14],[62,40]]});ella(446,Y0,1.28,{sin:1,pelo:'#c9772b',col:'#2f9fd8',b:'o',m:[-7,-2],oj:9,a:[[-62,40],[74,-26-S(t*5)*14]]})},
+// Cáncer
+()=>{ella(...A,{sin:1,ca:1,pelo:'#26304f',col:'#ff6f61',b:'D',m:[4,-2],oj:9,a:hola()});cangrejo(494,Y0,1.0)},
+// Leo
+()=>{const k=A;en(k[0],k[1]+(-276+osc())*k[2],k[2],()=>{const p=[];for(let i=0;i<26;i++){const a=i/26*2*PI,r=(i%2?84:104)+S(t*3+i)*2;p.push([C(a)*r,S(a)*r*.96])}L(p,8,null,true,'#e8862e')});el(...A,{sin:1,pe:'#9a4d17',col:VIO,b:'D',m:[4,-2],oj:9,a:arriba()});cara(A,()=>{L([[-42,-66],[-52,-124],[-22,-96],[0,-134],[22,-96],[52,-124],[42,-66]],8,null,true,AM);punto(0,-86,7,RED)});for(let i=0;i<3;i++)estrella([500,560,470][i],[230,380,480][i]+S(t*2+i)*10,[38,28,24][i])},
+// Virgo
+()=>{ella(...A,{b:'D',m:[4,-2],oj:9,a:hola()});gato(510,Y0,1.25)},
+// Libra
+()=>{ella(...A,{sin:1,pelo:'#d9a441',col:ROSA,b:'s',m:[8,-4],oj:9,a:[[-60,70],[96,-20]]});const r=S(t*1.6)*.14,X=412,Y=290;L([[X-26,Y+16],[X,Y]],8);en(X+60,Y,1,()=>{L([[-120,0],[120,0]],13);L([[-118,0],[118,0]],5,AM);for(const s of[-1,1])en(s*112,0,1,()=>{L([[0,0],[-44,104]],5);L([[0,0],[44,104]],5);L([[-56,104],[56,104],[34,134],[-34,134]],7,null,true,AM);s<0?en(0,82,.62,()=>L([[0,40],[-44,-2],[-40,-34],[-18,-40],[0,-20],[18,-40],[40,-34],[44,-2]],8,null,true,RED)):estrella(0,72,30,LIMA)},-r)},r)},
+// Escorpio
+()=>{ella(...A,{sin:1,pelo:'#2b1b3d',col:'#8d3fd1',b:'s',m:[9,2],oj:8,tr:-1,a:[[-60,70],[62,60]]});alacran(500,Y0,1.2)},
+// Sagitario
+()=>{el(...A,{sin:1,go:'#2f9e5b',pe:'#6b3f2a',col:'#2f9e5b',b:'D',m:[10,-6],oj:9,a:[[40,16],[104,6]]});const X=402,Y=330,v=(t*.5)%1;L([[X-6,Y-130],[X+44,Y-70],[X+56,Y],[X+44,Y+70],[X-6,Y+130]],15,INK);L([[X-6,Y-130],[X+44,Y-70],[X+56,Y],[X+44,Y+70],[X-6,Y+130]],7,'#c98a4b');L([[X-6,Y-130],[X-46,Y],[X-6,Y+130]],4);L([[X-50,Y],[X+110,Y]],8);L([[X+100,Y-20],[X+140,Y],[X+100,Y+20]],7,null,true,LIMA);estrella(560,150+S(t*2)*10,40);estrella(500,90-S(t*2)*8,22)},
+// Capricornio
+()=>{el(...A,{sin:1,go:'#deff59',pe:'#9c4a2a',col:'#2f8f9c',b:'D',m:[4,-2],oj:9,a:hola()});cabra(510,Y0,1.15)},
+// Acuario
+()=>{ella(...A,{sin:1,pelo:'#1fa7b8',col:'#3b6fe0',b:'D',m:[8,-2],oj:9,a:[[60,-14],[92,-24]]});for(let i=0;i<3;i++)L(Array.from({length:7},(_,j)=>[470+i*22+S(t*5+j*.9)*7,300+j*44]),13,['#8ceeff','#3a9bea','#8ceeff'][i]);O(490,Y0-8,96,8,null,'#8ceeff',22);en(430,290,1,()=>{L([[-34,-50],[34,-50],[26,-26],[52,20],[30,62],[-30,62],[-52,20],[-26,-26]],8,null,true,'#e08a4a');L([[-46,16],[46,16]],8,LIMA)},1.15)},
+// Piscis
+()=>{ella(...A,{sin:1,ca:1,pelo:'#7a5bd6',col:'#25b0a0',b:'s',m:[4,-4],oj:9,a:[[-86,-20+S(t*2)*10],[86,-20-S(t*2)*10]]});pez(500,250+S(t*1.6)*16,1.05,'#ff9a5a',1);pez(520,420-S(t*1.6)*16,1.05,ROSA,-1);for(let i=0;i<5;i++){const q=(t*.25+i/5)%1;x.globalAlpha=1-q;O(430+i*36,560-q*440,10+i%3*4,5,'#8ceeff');x.globalAlpha=1}}
+];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pinta=(c,i,s)=>{x=c.getContext('2d');t=s;boil=Math.floor(s*7);x.setTransform(c.width/640,0,0,c.height/640,0,0);x.clearRect(0,0,640,640);E[i]()};
+// Un reloj para todos los lienzos; solo dibuja los que se ven.
+const vivos=new Map();let anda=0,ult=0;
+const io=new IntersectionObserver(v=>{for(const e of v){const d=vivos.get(e.target);if(d)d.ve=e.isIntersecting}});
+const tic=ms=>{if(ms-ult>70){ult=ms;for(const[c,d]of vivos){if(!c.isConnected){io.unobserve(c);vivos.delete(c)}else if(d.ve)pinta(c,d.i,ms/1000)}}anda=vivos.size?requestAnimationFrame(tic):0};
+return(c,i)=>{const px=Math.round((c.clientWidth||320)*Math.min(2,devicePixelRatio||1));if(c.width!==px)c.width=c.height=px;pinta(c,i,1.1);if(quieto)return;vivos.set(c,{i,ve:true});io.observe(c);if(!anda)anda=requestAnimationFrame(tic)}
+})();
+</script><main>
 <h1>Compatibilidad de signos: ¿qué tal os lleváis?</h1>
 <p>Elige dos signos: el tuyo y el de tu pareja, tu familia o una amistad.<br><strong>Contenido de entretenimiento.</strong></p>
 <form id="form"><label for="a">Tu signo</label><select id="a" required></select>
@@ -107,6 +187,11 @@ function pareja(a,b){
  $('pjb').onclick=e=>{hit('pareja');if(!d.u){e.preventDefault();alert('Vista previa: el informe todavía no está a la venta.')}}
  if(!pareja.visto)new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)&&!pareja.visto){pareja.visto=1;o.disconnect();hit('precio')}},{threshold:.6}).observe($('pjb'))
 }
+const VS=[{"fondo": "#ff9d8a"}, {"fondo": "#9bd77a"}, {"fondo": "#ffd23f"}, {"fondo": "#a9c9ec"}, {"fondo": "#ffb84d"}, {"fondo": "#a5e0c0"}, {"fondo": "#ffb3d1"}, {"fondo": "#cdb0ff"}, {"fondo": "#ffe27a"}, {"fondo": "#bcd0f5"}, {"fondo": "#8ceeff"}, {"fondo": "#9fe3d6"}]
+function ofrece(a,b){$('vt')?.remove();document.getElementById('venden')?.remove();const v=document.createElement('div');v.id='vt';const d=PJ[Math.min(a,b)+'-'+Math.max(a,b)]
+ if(d){v.innerHTML='<a class="dos" href="'+d.u+'"><b>Vuestro 2027 completo</b>Vuestros meses, vuestras discusiones y cómo pararlas.<u>Lo queremos · 2,99 €</u></a>';$('et').after(v);v.firstChild.onclick=()=>hit('pareja-arriba');return}
+ v.innerHTML=(a===b?[a]:[a,b]).map(i=>'<a style="background:'+VS[i].fondo+'" href="horoscopo.html?signo='+D.S[i][0]+'"><canvas aria-hidden="true" data-i="'+i+'"></canvas><span><b>El 2027 de '+D.S[i][1]+'</b>22 páginas solo de su signo.<br><u>Verlo · 2,99 €</u></span></a>').join('')
+ $('links').hidden=true;$('et').after(v);v.querySelectorAll('canvas').forEach(c=>QTsigno(c,+c.dataset.i));v.querySelectorAll('a').forEach(x=>x.onclick=()=>hit('s27'))}
 let par,empezado
 function resultado(a,b){
  const same=a===b,t=same?D.M:Math.abs(a-b)===6?D.O:D.P[[a%4,b%4].sort().map(e=>'FTAG'[e]).join('')]
@@ -117,13 +202,16 @@ function pinta(a,b){
  $('et').textContent=x.etiqueta;$('une').textContent=x.une;$('choca').textContent=x.choca;$('cons').textContent=x.consejo;$('ok').textContent=''
  $('l').replaceChildren(...x.signos.map(s=>{const p=document.createElement('p'),n=document.createElement('b');n.textContent=s.nombre+': ';p.append(n,s.frase);return p}))
  $('links').replaceChildren(...x.signos.map(s=>{const l=document.createElement('a');l.className='cta';l.textContent=mes+' de '+s.nombre+' →';l.href='horoscopo.html?signo='+s.slug+'&src='+(origen||'compat');l.onclick=()=>hit('horoscopo');return l}))
- $('r').hidden=false;pareja(a,b)}
+ $('r').hidden=false;pareja(a,b);ofrece(a,b)}
 $('form').onchange=()=>{if(!empezado){empezado=1;hit('start')}$('r').hidden=true}
 $('form').onsubmit=e=>{e.preventDefault();pinta(+$('a').value,+$('b').value);hit('finish');$('et').focus({preventScroll:true});$('r').scrollIntoView({behavior:'smooth'})}
 $('sh').onclick=async()=>{hit('share')
  const url=location.href.split(/[?#]/)[0]+'?a='+D.S[par[0]][0]+'&b='+D.S[par[1]][0]+'&src=sh-compat',text='Mira lo que sale de '+D.S[par[0]][1]+' y '+D.S[par[1]][1]+'. ¿Tú qué crees?'
  if(navigator.share)return navigator.share({text,url}).catch(()=>{})
  try{await navigator.clipboard.writeText(text+' '+url);$('ok').textContent='Copiado. Pégalo en WhatsApp o en un correo.'}catch{prompt('Copia este enlace:',url)}}
+if(ini[0]>=0)$('a').value=ini[0]
+if(ini[0]>=0&&ini[1]>=0)document.querySelector('main>h1').before($('r'))
+else document.querySelector('main>h1').insertAdjacentHTML('beforebegin','<section id="venden"><h2>Vuestro 2027 juntos</h2><p>Un PDF para los dos: vuestros mejores meses, las tres discusiones de siempre y cómo pararlas. <b>2,99&nbsp;€, un solo pago.</b></p><div>'+Object.keys(PJ).map(k=>{const[a,b]=k.split('-').map(Number);return'<a href="?a='+D.S[a][0]+'&b='+D.S[b][0]+'"><span aria-hidden="true">'+D.S[a][2]+'\uFE0E '+D.S[b][2]+'\uFE0E</span>'+D.S[a][1]+' y '+D.S[b][1]+'</a>'}).join('')+'</div></section>')
 if(ini[0]>=0&&ini[1]>=0){$('a').value=ini[0];$('b').value=ini[1];pinta(...ini);hit('finish')}
 </script>
 </html>
