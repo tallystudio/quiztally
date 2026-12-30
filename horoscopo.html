@@ -149,6 +149,7 @@ body.solo.otros #g button{flex:none}body.solo.otros .vtb{display:none}
 #uno .oferta .mini{margin-top:9px}#uno details{border-top:1.5px solid #100d2622;padding:4px 0}#uno details:first-of-type{margin-top:22px}#uno summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}#uno summary::-webkit-details-marker{display:none}#uno summary:after{content:'+';font-size:24px;font-weight:500}#uno details[open] summary:after{content:'–'}#uno details p{padding:0 0 14px}#uno details a{color:#5327d6}
 #uno .gratis h3{font:800 25px/1.15 system-ui;margin:24px 0 8px}#uno .gratis .haz{margin-top:8px;color:#deff59;font-weight:700}#uno .gratis h2{scroll-margin-top:120px}
 #uno .pares{background:#ff7eb0}#uno .pares .btn{margin-top:16px}
+#uno .fb{margin-top:28px;padding-top:22px;border-top:1px solid #ffffff33}#uno .fb a{display:grid;place-items:center;min-height:56px;margin-top:12px;padding:8px 20px;border:2px solid currentColor;border-radius:18px;color:inherit;font:800 18px/1.2 system-ui;text-decoration:none}
 body.solo .qtsh{display:block;width:calc(100% - 40px);max-width:640px;margin:20px auto 0}
 @media(min-width:760px){#uno .arte{grid-template-columns:300px 190px;justify-content:center;gap:40px}#uno .hero .btn{max-width:460px;margin:auto}#uno .hero .sub{text-align:center}.anyo{grid-template-columns:repeat(3,1fr)}}
 </style><script>// Personajes de los 12 signos para la web, animados en canvas. Dibujo base sacado de Curiosidades/motor.html y signos.js; los cuatro de los vídeos (Tauro, Cáncer, Virgo, Capricornio) son los mismos.
@@ -251,12 +252,13 @@ function pinta(i){const d=U[i];B.classList.toggle('solo',!!d);B.classList.remove
   +'<details><summary>¿Es una suscripción?</summary><p>No. Pagas 2,99 € una vez y el PDF es tuyo.</p></details>'
   +'<details><summary>¿Es una carta astral?</summary><p>No. Es el año de tu signo solar, con las fechas reales del cielo de 2027. No hace falta tu hora de nacimiento. Si quieres tu Luna y tu ascendente, <a href="carta-astral.html">míralos gratis aquí</a>. Es entretenimiento: no predice el futuro.</p></details>'
   +'<details><summary>¿Y si algo falla?</summary><p>Escríbenos con tu número de pedido desde <a href="https://payhip.com/PanelTally/contact">Contacto</a>. Lo revisamos y te lo reenviamos o te devolvemos el dinero, según el caso.</p></details></section>'
-  +'<section class="osc gratis"><h2 id="gratis">Gratis: '+(m<9?'tu '+M[m]+' y tu '+M[m+3]:'tu '+M[m])+'</h2>'+gratis.map(mes).join('')+'<h3>'+d.eres[0]+'</h3><p>'+d.eres[1]+'</p></section>'
+  +'<section class="osc gratis"><h2 id="gratis">Gratis: '+(m<9?'tu '+M[m]+' y tu '+M[m+3]:'tu '+M[m])+'</h2>'+gratis.map(mes).join('')+'<h3>'+d.eres[0]+'</h3><p>'+d.eres[1]+'</p><div class="fb"><p>¿Te ha gustado? En Facebook hay más vídeos de los signos.</p><a href="https://www.facebook.com/profile.php?id=61597822111075" target="_blank" rel="noopener">Sígueme en Facebook</a></div></section>'
   +'<section class="lila"><h2>¿Y tu Luna y tu ascendente?</h2><p>Con tu fecha, tu hora y tu ciudad. Gratis, y tus datos no salen de aquí.</p><a class="btn" style="margin-top:16px" href="carta-astral.html">Ver mi carta gratis</a></section>'
   +'<section class="pares"><h2>¿Con quién encaja '+d.nombre+'?</h2><p>Elige otro signo y mira qué os une y dónde chocáis. Gratis.</p><a class="btn" href="compatibilidad.html?a='+d.slug+'">Ver con quién</a></section>'
  u.querySelector('.cam').onclick=()=>{B.classList.add('otros');scrollTo(0,0)}
  u.querySelectorAll('a[href="#gratis"]').forEach(a=>a.onclick=e=>{e.preventDefault();cuenta('gratis/s27-'+d.slug+'/');document.getElementById('gratis').scrollIntoView({behavior:'smooth'})})
  const bs=[...u.querySelectorAll('[data-p]')],barra=vtBarra(bs,boton('Mi 2027 de '+d.nombre,'barra'));[...bs,barra.firstChild].forEach(b=>b.onclick=()=>cuenta('checkout/s27-'+d.slug+'-'+b.dataset.p+'/'))
+ u.querySelector('.fb a')?.addEventListener('click',()=>cuenta('seguir/fb-'+d.slug+'/'))
  QTsigno(u.querySelector('canvas'),i)
  try{localStorage.setItem('qt-signo',d.slug)}catch(e){}
  scrollTo(0,0)}
